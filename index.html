@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Money Saver • അക്കൗണ്ട് & വാലറ്റ്</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #141821;
+      --card-2: #1b202c;
+      --border: #262d3d;
+      --gold: #f5b942;
+      --gold-dim: rgba(245, 185, 66, 0.14);
+      --green: #22c55e;
+      --green-dim: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.14);
+      --blue: #38bdf8;
+      --blue-dim: rgba(56, 189, 248, 0.14);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px 14px 90px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f5b942, #d97706);
+      color: #0b0d12;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      box-shadow: 0 4px 14px rgba(245, 185, 66, 0.25);
+    }
+
+    .brand h1 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .brand p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .dropdown {
+      position: absolute;
+      top: 46px;
+      right: 0;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 220px;
+      padding: 6px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      display: none;
+      z-index: 100;
+    }
+
+    .dropdown.show {
+      display: block;
+    }
+
+    .dropdown button {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      text-align: left;
+      padding: 11px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .dropdown button:hover,
+    .dropdown button:active {
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .dropdown button.danger {
+      color: var(--red);
+    }
+
+    /* Total Balance Hero Card */
+    .hero-card {
+      background: linear-gradient(145deg, #191f2c, #11151e);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle, rgba(245, 185, 66, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-amount {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+
+    /* Account & Wallet Split Grid */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .split-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .split-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .dot.bank { background: var(--blue); }
+    .dot.wallet { background: var(--green); }
+
+    .split-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Monthly Summary & Goal */
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stat-card span {
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .stat-card strong {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .stat-card.in strong { color: var(--green); }
+    .stat-card.out strong { color: var(--red); }
+
+    /* Savings Goal Bar */
+    .goal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 16px;
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .goal-header span {
+      color: var(--muted);
+    }
+
+    .goal-header strong {
+      color: var(--gold);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0b0d12;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f5b942, #22c55e);
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    /* Quick Action Buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .act-btn {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.12s ease;
+    }
+
+    .act-btn:active {
+      transform: scale(0.96);
+    }
+
+    .act-btn.income {
+      background: var(--green-dim);
+      color: var(--green);
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .act-btn.expense {
+      background: var(--red-dim);
+      color: var(--red);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .act-btn.transfer {
+      background: var(--blue-dim);
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .act-icon {
+      font-size: 18px;
+    }
+
+    /* History Section */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--gold);
+      color: #0b0d12;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .tx-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tx-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .tx-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .tx-badge.income { background: var(--green-dim); color: var(--green); }
+    .tx-badge.expense { background: var(--red-dim); color: var(--red); }
+    .tx-badge.transfer { background: var(--blue-dim); color: var(--blue); }
+
+    .tx-info {
+      min-width: 0;
+    }
+
+    .tx-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tx-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .tx-amt {
+      font-size: 14px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .tx-amt.income { color: var(--green); }
+    .tx-amt.expense { color: var(--red); }
+    .tx-amt.transfer { color: var(--blue); }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 15px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--muted);
+      font-size: 13px;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+      padding: 12px;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 460px;
+      padding: 18px;
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(25px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .close-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--gold);
+    }
+
+    .save-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f5b942, #d97706);
+      color: #0b0d12;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .secondary-btn {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="brand">
+      <div class="brand-icon">₹</div>
+      <div>
+        <h1>Money Saver</h1>
+        <p>അക്കൗണ്ട് & വാലറ്റ് ട്രാക്കർ</p>
+      </div>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">⋮</button>
+    <div class="dropdown" id="menuDropdown">
+      <button onclick="openEditBalanceModal()">✏️ ബാലൻസ് നേരിട്ട് തിരുത്തുക</button>
+      <button onclick="openGoalModal()">🎯 സേവിംഗ്സ് ലക്ഷ്യം മാറ്റുക</button>
+      <button onclick="openBackupModal()">💾 ബാക്കപ്പ് & റീസ്റ്റോർ (JSON)</button>
+      <button class="danger" onclick="resetAllData()">🗑️ എല്ലാം ഡിലീറ്റ് ചെയ്യുക</button>
+    </div>
+  </div>
+
+  <!-- Total Balance & Account/Wallet Split -->
+  <div class="hero-card">
+    <div class="hero-label">ആകെ ബാലൻസ് (Total Cash)</div>
+    <div class="hero-amount" id="totalBalance">₹0</div>
+
+    <div class="split-grid">
+      <div class="split-box">
+        <div class="split-top"><span class="dot bank"></span> ബാങ്ക് അക്കൗണ്ട്</div>
+        <div class="split-val" id="accountBalance">₹0</div>
+      </div>
+      <div class="split-box">
+        <div class="split-top"><span class="dot wallet"></span> വാലറ്റ് (കയ്യിൽ)</div>
+        <div class="split-val" id="walletBalance">₹0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Income & Expense -->
+  <div class="stats-row">
+    <div class="stat-card in">
+      <div>
+        <span>ഈ മാസത്തെ വരവ്</span>
+        <strong id="monthIncome">₹0</strong>
+      </div>
+      <div>↓</div>
+    </div>
+    <div class="stat-card out">
+      <div>
+        <span>ഈ മാസത്തെ ചെലവ്</span>
+        <strong id="monthExpense">₹0</strong>
+      </div>
+      <div>↑</div>
+    </div>
+  </div>
+
+  <!-- Savings Goal Progress -->
+  <div class="goal-card">
+    <div class="goal-header">
+      <span>🎯 സേവിംഗ്സ് ലക്ഷ്യം (Savings Goal)</span>
+      <strong id="goalText">₹0 / ₹50,000</strong>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="goalBar"></div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="actions">
+    <button class="act-btn income" onclick="openTxModal('income')">
+      <span class="act-icon">＋</span>
+      <span>സാലറി / വരവ്</span>
+    </button>
+    <button class="act-btn expense" onclick="openTxModal('expense')">
+      <span class="act-icon">－</span>
+      <span>ചെലവ്</span>
+    </button>
+    <button class="act-btn transfer" onclick="openTxModal('transfer')">
+      <span class="act-icon">⇄</span>
+      <span>ATM / മാറ്റം</span>
+    </button>
+  </div>
+
+  <!-- Transaction History -->
+  <div class="section-head">
+    <h2>ഇടപാടുകൾ (History)</h2>
+    <div class="filter-tabs">
+      <button class="tab-btn active" onclick="setFilter('all', this)">എല്ലാം</button>
+      <button class="tab-btn" onclick="setFilter('account', this)">അക്കൗണ്ട്</button>
+      <button class="tab-btn" onclick="setFilter('wallet', this)">വാലറ്റ്</button>
+    </div>
+  </div>
+
+  <div class="tx-list" id="txList"></div>
+
+  <!-- Add Transaction Modal -->
+  <div class="modal-backdrop" id="txModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="txModalTitle">വരവ് ചേർക്കുക</h3>
+        <button class="close-btn" onclick="closeModal('txModal')">✕</button>
+      </div>
+      <form onsubmit="submitTx(event)">
+        <div class="form-group">
+          <label>തുക (Amount ₹)</label>
+          <input type="number" id="txAmount" step="any" min="1" placeholder="ഉദാ: 25000" required />
+        </div>
+
+        <div class="form-group" id="sourceGroup">
+          <label id="sourceLabel">എവിടേക്കാണ് വന്നത്?</label>
+          <select id="txSource">
+            <option value="account">🏦 ബാങ്ക് അക്കൗണ്ട് (Bank Account)</option>
+            <option value="wallet">👛 വാലറ്റ് (Wallet Cash)</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="transferGroup" style="display:none;">
+          <label>മാറ്റുന്ന രീതി (Transfer Direction)</label>
+          <select id="txTransferDir">
+            <option value="acc_to_wal">🏦 ബാങ്ക് അക്കൗണ്ട് ➔ 👛 വാലറ്റ് (ATM പിൻവലിക്കൽ)</option>
+            <option value="wal_to_acc">👛 വാലറ്റ് ➔ 🏦 ബാങ്ക് അക്കൗണ്ട് (ബാങ്ക് നിക്ഷേപം)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>വിവരണം (Note / Category)</label>
+          <input type="text" id="txNote" placeholder="ഉദാ: മാസ ശമ്പളം, പെട്രോൾ, പലചരക്ക്..." required />
+        </div>
+
+        <button type="submit" class="save-btn">സേവ് ചെയ്യുക</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Direct Balance Modal -->
+  <div class="modal-backdrop" id="balanceModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>ബാലൻസ് നേരിട്ട് തിരുത്തുക</h3>
+        <button class="close-btn" onclick="closeModal('balanceModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>🏦 ബാങ്ക് അക്കൗണ്ട് ബാലൻസ് (₹)</label>
+        <input type="number" id="editAccInput" step="any" />
+      </div>
+      <div class="form-group">
+        <label>👛 വാലറ്റ് ബാലൻസ് (₹)</label>
+        <input type="number" id="editWalInput" step="any" />
+      </div>
+      <button class="save-btn" onclick="saveDirectBalance()">അപ്ഡേറ്റ് ചെയ്യുക</button>
+    </div>
+  </div>
+
+  <!-- Savings Goal Modal -->
+  <div class="modal-backdrop" id="goalModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>സേവിംഗ്സ് ലക്ഷ്യം (Savings Goal)</h3>
+        <button class="close-btn" onclick="closeModal('goalModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>നിങ്ങളുടെ സേവിംഗ്സ് ലക്ഷ്യം എത്രയാണ്? (₹)</label>
+        <input type="number" id="goalInput" min="1" placeholder="ഉദാ: 50000" />
+      </div>
+      <button class="save-btn" onclick="saveGoal()">ലക്ഷ്യം സേവ് ചെയ്യുക</button>
+    </div>
+  </div>
+
+  <!-- Backup & Restore Modal -->
+  <div class="modal-backdrop" id="backupModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>ഡാറ്റ ബാക്കപ്പ് & റീസ്റ്റോർ</h3>
+        <button class="close-btn" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <button class="save-btn" onclick="downloadBackup()">⬇️ JSON ഫയൽ ഡൗൺലോഡ് ചെയ്യുക</button>
+      <button class="secondary-btn" onclick="copyBackupText()">📋 ബാക്കപ്പ് കോഡ് കോപ്പി ചെയ്യുക</button>
+
+      <div class="form-group" style="margin-top:14px;">
+        <label>ഫയൽ വഴി റീസ്റ്റോർ ചെയ്യുക (.json)</label>
+        <input type="file" accept=".json" onchange="restoreFromFile(event)" />
+      </div>
+
+      <div class="form-group">
+        <label>അല്ലെങ്കിൽ ബാക്കപ്പ് കോഡ് ഇവിടെ പേസ്റ്റ് ചെയ്യുക</label>
+        <textarea id="restoreTextArea" rows="3" placeholder='{"account":...}'></textarea>
+        <button class="secondary-btn" onclick="restoreFromText()">♻️ കോഡ് റീസ്റ്റോർ ചെയ്യുക</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Part 2 JavaScript ഫയൽ ഇവിടെ കണക്ട് ചെയ്തിരിക്കുന്നു -->
+  <script src="script.js"></script>
+</body>
+</html>
+const STORAGE_KEY = "akbar_money_saver_v1";
+let state = {
+  account: 0,
+  wallet: 0,
+  savingsGoal: 50000,
+  transactions: []
+};
+
+let activeTxType = "income";
+let currentFilter = "all";
+
+function loadData() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    }
+  } catch (e) {
+    console.error("Load error", e);
+  }
+  render();
+}
+
+function saveData() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  render();
+}
+
+function formatINR(num) {
+  const val = Number(num) || 0;
+  return "₹" + val.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+}
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+function toggleMenu() {
+  document.getElementById("menuDropdown").classList.toggle("show");
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".header")) {
+    document.getElementById("menuDropdown").classList.remove("show");
+  }
+});
+
+function openTxModal(type) {
+  activeTxType = type;
+  document.getElementById("txAmount").value = "";
+  document.getElementById("txNote").value = "";
+
+  const titleEl = document.getElementById("txModalTitle");
+  const sourceGroup = document.getElementById("sourceGroup");
+  const transferGroup = document.getElementById("transferGroup");
+  const sourceLabel = document.getElementById("sourceLabel");
+  const noteInput = document.getElementById("txNote");
+
+  if (type === "income") {
+    titleEl.textContent = "💰 സാലറി / വരവ് ചേർക്കുക";
+    sourceGroup.style.display = "block";
+    transferGroup.style.display = "none";
+    sourceLabel.textContent = "പണം എവിടേക്കാണ് വന്നത്?";
+    noteInput.placeholder = "ഉദാ: സാലറി, ബോണസ്, മറ്റ് വരവ്...";
+  } else if (type === "expense") {
+    titleEl.textContent = "💸 ചെലവ് രേഖപ്പെടുത്തുക";
+    sourceGroup.style.display = "block";
+    transferGroup.style.display = "none";
+    sourceLabel.textContent = "ഏതിൽ നിന്നാണ് ചെലവഴിച്ചത്?";
+    noteInput.placeholder = "ഉദാ: പെട്രോൾ, ഭക്ഷണം, ബിൽ...";
+  } else {
+    titleEl.textContent = "⇄ അക്കൗണ്ട് ⇄ വാലറ്റ് മാറ്റം";
+    sourceGroup.style.display = "none";
+    transferGroup.style.display = "block";
+    noteInput.placeholder = "ഉദാ: ATM പിൻവലിക്കൽ";
+  }
+
+  document.getElementById("txModal").classList.add("show");
+  setTimeout(() => document.getElementById("txAmount").focus(), 100);
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+
+function submitTx(e) {
+  e.preventDefault();
+  const amount = parseFloat(document.getElementById("txAmount").value);
+  if (isNaN(amount) || amount <= 0) return;
+
+  const note = document.getElementById("txNote").value.trim() || "ഇടപാട്";
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("ml-IN", { day: "2-digit", month: "short" }) +
+    " • " + now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+
+  let walletType = document.getElementById("txSource").value;
+
+  if (activeTxType === "income") {
+    if (walletType === "account") state.account += amount;
+    else state.wallet += amount;
+  } else if (activeTxType === "expense") {
+    if (walletType === "account") state.account -= amount;
+    else state.wallet -= amount;
+  } else if (activeTxType === "transfer") {
+    walletType = document.getElementById("txTransferDir").value;
+    if (walletType === "acc_to_wal") {
+      state.account -= amount;
+      state.wallet += amount;
+    } else {
+      state.wallet -= amount;
+      state.account += amount;
+    }
+  }
+
+  state.transactions.unshift({
+    id: Date.now().toString(),
+    type: activeTxType,
+    walletType,
+    amount,
+    note,
+    dateStr,
+    isoMonth: now.toISOString().slice(0, 7)
+  });
+
+  saveData();
+  closeModal("txModal");
+  showToast("വിവരങ്ങൾ സേവ് ചെയ്തു!");
+}
+
+function deleteTx(id) {
+  const idx = state.transactions.findIndex((t) => t.id === id);
+  if (idx === -1) return;
+  if (!confirm("ഈ ഇടപാട് ഡിലീറ്റ് ചെയ്യണോ? ബാലൻസ് അതിനനുസരിച്ച് മാറും.")) return;
+
+  const tx = state.transactions[idx];
+  if (tx.type === "income") {
+    if (tx.walletType === "account") state.account -= tx.amount;
+    else state.wallet -= tx.amount;
+  } else if (tx.type === "expense") {
+    if (tx.walletType === "account") state.account += tx.amount;
+    else state.wallet += tx.amount;
+  } else if (tx.type === "transfer") {
+    if (tx.walletType === "acc_to_wal") {
+      state.account += tx.amount;
+      state.wallet -= tx.amount;
+    } else {
+      state.wallet += tx.amount;
+      state.account -= tx.amount;
+    }
+  }
+
+  state.transactions.splice(idx, 1);
+  saveData();
+  showToast("ഡിലീറ്റ് ചെയ്തു");
+}
+
+function setFilter(filter, btn) {
+  currentFilter = filter;
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+  render();
+}
+
+function render() {
+  const total = state.account + state.wallet;
+  document.getElementById("totalBalance").textContent = formatINR(total);
+  document.getElementById("accountBalance").textContent = formatINR(state.account);
+  document.getElementById("walletBalance").textContent = formatINR(state.wallet);
+
+  // Monthly calculations
+  const curMonth = new Date().toISOString().slice(0, 7);
+  let mIn = 0;
+  let mOut = 0;
+  state.transactions.forEach((tx) => {
+    if (tx.isoMonth === curMonth) {
+      if (tx.type === "income") mIn += tx.amount;
+      if (tx.type === "expense") mOut += tx.amount;
+    }
+  });
+  document.getElementById("monthIncome").textContent = formatINR(mIn);
+  document.getElementById("monthExpense").textContent = formatINR(mOut);
+
+  // Savings goal
+  const goal = state.savingsGoal || 50000;
+  const pct = Math.max(0, Math.min(100, (total / goal) * 100));
+  document.getElementById("goalText").textContent = `${formatINR(total)} / ${formatINR(goal)} (${Math.round(pct)}%)`;
+  document.getElementById("goalBar").style.width = pct + "%";
+
+  // List
+  const listEl = document.getElementById("txList");
+  const filtered = state.transactions.filter((tx) => {
+    if (currentFilter === "all") return true;
+    if (currentFilter === "account") return tx.walletType === "account" || tx.type === "transfer";
+    if (currentFilter === "wallet") return tx.walletType === "wallet" || tx.type === "transfer";
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = `<div class="empty-state">ഇതുവരെ ഇടപാടുകളൊന്നും രേഖപ്പെടുത്തിയിട്ടില്ല.<br>മുകളിലെ ബട്ടണുകൾ ഉപയോഗിച്ച് വരവോ ചെലവോ ചേർക്കുക.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = filtered.map((tx) => {
+    let icon = "💰";
+    let sign = "+";
+    let placeLabel = tx.walletType === "account" ? "🏦 അക്കൗണ്ട്" : "👛 വാലറ്റ്";
+
+    if (tx.type === "expense") {
+      icon = "💸";
+      sign = "-";
+    } else if (tx.type === "transfer") {
+      icon = "⇄";
+      sign = "";
+      placeLabel = tx.walletType === "acc_to_wal" ? "🏦 അക്കൗണ്ട് ➔ 👛 വാലറ്റ്" : "👛 വാലറ്റ് ➔ 🏦 അക്കൗണ്ട്";
+    }
+
+    return `
+      <div class="tx-item">
+        <div class="tx-left">
+          <div class="tx-badge ${tx.type}">${icon}</div>
+          <div class="tx-info">
+            <div class="tx-title">${escapeHtml(tx.note)}</div>
+            <div class="tx-meta">${placeLabel} • ${tx.dateStr}</div>
+          </div>
+        </div>
+        <div class="tx-right">
+          <div class="tx-amt ${tx.type}">${sign}${formatINR(tx.amount)}</div>
+          <button class="del-btn" onclick="deleteTx('${tx.id}')" title="Delete">🗑️</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, (m) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+// Direct Balance Edit
+function openEditBalanceModal() {
+  toggleMenu();
+  document.getElementById("editAccInput").value = state.account;
+  document.getElementById("editWalInput").value = state.wallet;
+  document.getElementById("balanceModal").classList.add("show");
+}
+
+function saveDirectBalance() {
+  state.account = parseFloat(document.getElementById("editAccInput").value) || 0;
+  state.wallet = parseFloat(document.getElementById("editWalInput").value) || 0;
+  saveData();
+  closeModal("balanceModal");
+  showToast("ബാലൻസ് പുതുക്കി!");
+}
+
+// Goal Edit
+function openGoalModal() {
+  toggleMenu();
+  document.getElementById("goalInput").value = state.savingsGoal;
+  document.getElementById("goalModal").classList.add("show");
+}
+
+function saveGoal() {
+  const g = parseFloat(document.getElementById("goalInput").value);
+  if (g > 0) {
+    state.savingsGoal = g;
+    saveData();
+    closeModal("goalModal");
+    showToast("സേവിംഗ്സ് ലക്ഷ്യം മാറ്റി!");
+  }
+}
+
+// Backup & Restore
+function openBackupModal() {
+  toggleMenu();
+  document.getElementById("restoreTextArea").value = "";
+  document.getElementById("backupModal").classList.add("show");
+}
+
+function downloadBackup() {
+  const dataStr = JSON.stringify(state, null, 2);
+  const blob = new Blob([dataStr], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `money-saver-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast("ബാക്കപ്പ് ഫയൽ തയ്യാറായി!");
+}
+
+function copyBackupText() {
+  const dataStr = JSON.stringify(state);
+  navigator.clipboard.writeText(dataStr).then(() => {
+    showToast("ബാക്കപ്പ് കോഡ് കോപ്പി ചെയ്തു!");
+  }).catch(() => {
+    document.getElementById("restoreTextArea").value = dataStr;
+    showToast("താഴെയുള്ള ബോക്സിൽ നിന്ന് കോപ്പി ചെയ്യുക");
+  });
+}
+
+function restoreFromFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (typeof parsed.account === "number" && Array.isArray(parsed.transactions)) {
+        state = parsed;
+        saveData();
+        closeModal("backupModal");
+        showToast("ഡാറ്റ വിജയകരമായി റീസ്റ്റോർ ചെയ്തു!");
+      } else {
+        alert("ശരിയായ ബാക്കപ്പ് ഫയൽ അല്ല.");
+      }
+    } catch {
+      alert("ഫയൽ വായിക്കാൻ സാധിച്ചില്ല.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function restoreFromText() {
+  try {
+    const parsed = JSON.parse(document.getElementById("restoreTextArea").value.trim());
+    if (typeof parsed.account === "number" && Array.isArray(parsed.transactions)) {
+      state = parsed;
+      saveData();
+      closeModal("backupModal");
+      showToast("ഡാറ്റ റീസ്റ്റോർ ചെയ്തു!");
+    } else {
+      alert("ശരിയായ ബാക്കപ്പ് കോഡ് അല്ല.");
+    }
+  } catch {
+    alert("തെറ്റായ JSON കോഡ്.");
+  }
+}
+
+function resetAllData() {
+  toggleMenu();
+  if (confirm("എല്ലാ കണക്കുകളും പൂർണ്ണമായി ഡിലീറ്റ് ചെയ്യണോ?")) {
+    state = { account: 0, wallet: 0, savingsGoal: 50000, transactions: [] };
+    saveData();
+    showToast("എല്ലാ വിവരങ്ങളും നീക്കം ചെയ്തു");
+  }
+}
+
+loadData();
+    
