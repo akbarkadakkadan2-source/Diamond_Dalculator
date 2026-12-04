@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ml">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -10,15 +10,17 @@
       --bg: #0b0d12;
       --surface: #131722;
       --surface-2: #1a202e;
-      --border: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
       --gold: #f5b942;
+      --gold-light: #fde08d;
       --gold-2: #d97706;
+      --gold-glow: rgba(245, 185, 66, 0.25);
       --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-bg: rgba(16, 185, 129, 0.13);
       --red: #f43f5e;
-      --red-bg: rgba(244, 63, 94, 0.12);
+      --red-bg: rgba(244, 63, 94, 0.13);
       --blue: #38bdf8;
-      --blue-bg: rgba(56, 189, 248, 0.12);
+      --blue-bg: rgba(56, 189, 248, 0.13);
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -40,13 +42,13 @@
       margin: 0 auto;
     }
 
-    /* Top Header */
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
       position: relative;
+      z-index: 150;
     }
 
     .user-greet {
@@ -65,7 +67,7 @@
       place-items: center;
       font-weight: 900;
       font-size: 19px;
-      box-shadow: 0 6px 18px rgba(245, 185, 66, 0.25);
+      box-shadow: 0 6px 18px var(--gold-glow);
     }
 
     .user-greet h1 {
@@ -83,6 +85,7 @@
     .top-actions {
       display: flex;
       gap: 8px;
+      position: relative;
     }
 
     .icon-btn {
@@ -92,33 +95,43 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 17px;
+      font-size: 18px;
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: background 0.15s, transform 0.12s;
     }
 
     .icon-btn:active {
-      transform: scale(0.94);
+      transform: scale(0.93);
     }
 
-    /* Dropdown */
     .menu-box {
       position: absolute;
       top: 46px;
       right: 0;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 225px;
+      width: 195px;
+      background: rgba(19, 23, 34, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      border-radius: 12px;
       padding: 6px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
       display: none;
-      z-index: 120;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 200;
+      animation: fadeDrop 0.16s ease-out;
+    }
+
+    @keyframes fadeDrop {
+      from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .menu-box.show {
-      display: block;
+      display: flex;
     }
 
     .menu-box button {
@@ -127,24 +140,52 @@
       border: none;
       color: var(--text);
       text-align: left;
-      padding: 11px 12px;
+      padding: 9px 11px;
       font-size: 13px;
-      border-radius: 11px;
+      font-weight: 600;
+      border-radius: 8px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
+      transition: background 0.15s;
     }
 
+    .menu-box button:hover,
     .menu-box button:active {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(245, 185, 66, 0.15);
+      color: var(--gold);
+    }
+
+    .menu-box button.active-nav {
+      background: rgba(245, 185, 66, 0.18);
+      color: var(--gold);
+    }
+
+    .menu-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 3px 6px;
     }
 
     .menu-box button.danger {
       color: var(--red);
     }
 
-    /* Premium ATM Card */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     .vault-card {
       background: linear-gradient(135deg, #1d2436 0%, #111622 60%, #1c1915 100%);
       border: 1px solid rgba(245, 185, 66, 0.25);
@@ -177,7 +218,6 @@
     .vault-top span {
       font-size: 12px;
       color: var(--muted);
-      letter-spacing: 0.3px;
     }
 
     .chip-tag {
@@ -209,13 +249,9 @@
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 12px;
-      backdrop-filter: blur(8px);
     }
 
     .acc-pill-head {
-      display: flex;
-      align-items: center;
-      gap: 6px;
       font-size: 11.5px;
       color: var(--muted);
       margin-bottom: 5px;
@@ -227,7 +263,6 @@
       color: var(--text);
     }
 
-    /* Monthly Flow Bar */
     .flow-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -278,7 +313,6 @@
       transition: width 0.3s ease;
     }
 
-    /* Goal Box */
     .goal-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -313,7 +347,6 @@
       transition: width 0.35s ease;
     }
 
-    /* Quick Action Buttons */
     .quick-grid {
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
@@ -356,7 +389,6 @@
       color: var(--text);
     }
 
-    /* Search & Filter */
     .history-bar {
       display: flex;
       justify-content: space-between;
@@ -407,7 +439,6 @@
       border-color: rgba(245, 185, 66, 0.5);
     }
 
-    /* Transactions */
     .tx-list {
       display: flex;
       flex-direction: column;
@@ -496,8 +527,192 @@
       border: 1px dashed var(--border);
       border-radius: 16px;
     }
+        .analyse-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
 
-    /* Modals */
+    .analyse-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .back-home-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .stat-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .a-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s ease;
+    }
+
+    .a-card:active {
+      transform: scale(0.97);
+    }
+
+    .a-card.selected-metric {
+      background: linear-gradient(145deg, #1e1c16, #141822);
+      border-color: var(--gold);
+      box-shadow: 0 6px 20px rgba(245, 185, 66, 0.2);
+    }
+
+    .a-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .a-card-top span {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .tap-hint {
+      font-size: 9.5px;
+      color: var(--gold);
+      background: rgba(245, 185, 66, 0.12);
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+
+    .a-card strong {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .golden-graph-panel {
+      background: linear-gradient(160deg, #171923 0%, #11131a 60%, #1d1810 100%);
+      border: 1px solid rgba(245, 185, 66, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(245, 185, 66, 0.06);
+      animation: graphReveal 0.25s ease-out;
+    }
+
+    @keyframes graphReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .graph-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 10px;
+    }
+
+    .graph-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+    }
+
+    .graph-subtitle {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .graph-readout {
+      text-align: right;
+      background: rgba(245, 185, 66, 0.12);
+      border: 1px solid rgba(245, 185, 66, 0.3);
+      padding: 4px 9px;
+      border-radius: 10px;
+    }
+
+    .graph-readout span {
+      display: block;
+      font-size: 9.5px;
+      color: var(--gold-light);
+    }
+
+    .graph-readout strong {
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .svg-box {
+      width: 100%;
+      margin: 6px 0 8px;
+      overflow: visible;
+    }
+
+    .graph-summary-note {
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: rgba(0, 0, 0, 0.35);
+      border-left: 3px solid var(--gold);
+      padding: 8px 10px;
+      border-radius: 0 8px 8px 0;
+      line-height: 1.45;
+    }
+
+    .cat-breakdown {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .cat-breakdown h3 {
+      font-size: 13.5px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .cat-row {
+      margin-bottom: 11px;
+    }
+
+    .cat-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 5px;
+    }
+
+    .cat-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .cat-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2));
+      border-radius: 99px;
+    }
+
     .backdrop {
       position: fixed;
       inset: 0;
@@ -505,7 +720,7 @@
       display: none;
       align-items: flex-end;
       justify-content: center;
-      z-index: 200;
+      z-index: 250;
       padding: 12px;
     }
 
@@ -567,7 +782,6 @@
 
     .field input:focus, .field select:focus { border-color: var(--gold); }
 
-    /* Category Chips */
     .cat-grid {
       display: flex;
       flex-wrap: wrap;
@@ -641,177 +855,274 @@
 <body>
 
   <div class="topbar">
-    <div class="user-greet">
+    <div class="user-greet" onclick="switchView('home')" style="cursor:pointer;">
       <div class="logo-badge">₹</div>
       <div>
         <h1>Money Saver</h1>
         <span>Smart Wealth Tracker</span>
       </div>
     </div>
+
     <div class="top-actions">
       <button class="icon-btn" onclick="togglePrivacy()" id="eyeBtn" title="Hide/Show Balance">👁️</button>
-      <button class="icon-btn" onclick="toggleMenu()" aria-label="Menu">⋮</button>
-    </div>
+      <button class="icon-btn" onclick="toggleMenu(event)" id="threeDotBtn" aria-label="Menu">⋮</button>
 
-    <div class="menu-box" id="menuDropdown">
-      <button onclick="openEditBalanceModal()">✏️ ബാലൻസ് നേരിട്ട് തിരുത്തുക</button>
-      <button onclick="openGoalModal()">🎯 സേവിംഗ്സ് ലക്ഷ്യം മാറ്റുക</button>
-      <button onclick="openBackupModal()">💾 ബാക്കപ്പ് & റീസ്റ്റോർ</button>
-      <button class="danger" onclick="resetAllData()">🗑️ എല്ലാം ഡിലീറ്റ് ചെയ്യുക</button>
-    </div>
-  </div>
-
-  <div class="vault-card">
-    <div class="vault-top">
-      <span>ആകെ ബാലൻസ് (Total Net Cash)</span>
-      <span class="chip-tag">ACTIVE</span>
-    </div>
-    <div class="vault-total" id="totalBalance">₹0</div>
-
-    <div class="accounts-grid">
-      <div class="acc-pill">
-        <div class="acc-pill-head">🏦 ബാങ്ക് അക്കൗണ്ട്</div>
-        <div class="acc-pill-val" id="accountBalance">₹0</div>
-      </div>
-      <div class="acc-pill">
-        <div class="acc-pill-head">👛 വാലറ്റ് (കയ്യിൽ)</div>
-        <div class="acc-pill-val" id="walletBalance">₹0</div>
+      <div class="menu-box" id="menuDropdown">
+        <button id="navHomeBtn" class="active-nav" onclick="switchView('home')">🏠 Home</button>
+        <button id="navAnalyseBtn" onclick="switchView('analyse')">📊 Analyse</button>
+        <button onclick="quickSaveBackup()">💾 Save</button>
+        <button onclick="openRestoreModal()">♻️ Restore</button>
+        <div class="menu-divider"></div>
+        <button onclick="openEditBalanceModal()">✏️ Edit Balance</button>
+        <button onclick="openGoalModal()">🎯 Savings Goal</button>
+        <button class="danger" onclick="resetAllData()">🗑️ Reset All</button>
       </div>
     </div>
   </div>
 
-  <div class="flow-card">
-    <div class="flow-numbers">
-      <div class="flow-item in">
-        <span>ഈ മാസത്തെ വരവ്</span>
-        <strong id="monthIncome">₹0</strong>
+  <div id="homeView" class="view-section active">
+    <div class="vault-card">
+      <div class="vault-top">
+        <span>Total Net Balance</span>
+        <span class="chip-tag">ACTIVE</span>
       </div>
-      <div class="flow-item out" style="text-align:right;">
-        <span>ഈ മാസത്തെ ചെലവ്</span>
-        <strong id="monthExpense">₹0</strong>
+      <div class="vault-total" id="totalBalance">₹0</div>
+
+      <div class="accounts-grid">
+        <div class="acc-pill">
+          <div class="acc-pill-head">🏦 Bank Account</div>
+          <div class="acc-pill-val" id="accountBalance">₹0</div>
+        </div>
+        <div class="acc-pill">
+          <div class="acc-pill-head">👛 Cash Wallet</div>
+          <div class="acc-pill-val" id="walletBalance">₹0</div>
+        </div>
       </div>
     </div>
-    <div class="ratio-bar">
-      <div class="ratio-in" id="inBar" style="width:50%"></div>
-      <div class="ratio-out" id="outBar" style="width:50%"></div>
+
+    <div class="flow-card">
+      <div class="flow-numbers">
+        <div class="flow-item in">
+          <span>Monthly Income</span>
+          <strong id="monthIncome">₹0</strong>
+        </div>
+        <div class="flow-item out" style="text-align:right;">
+          <span>Monthly Expense</span>
+          <strong id="monthExpense">₹0</strong>
+        </div>
+      </div>
+      <div class="ratio-bar">
+        <div class="ratio-in" id="inBar" style="width:50%"></div>
+        <div class="ratio-out" id="outBar" style="width:50%"></div>
+      </div>
+    </div>
+
+    <div class="goal-box">
+      <div class="goal-top">
+        <span>🎯 Savings Goal</span>
+        <strong id="goalText">₹0 / ₹50,000</strong>
+      </div>
+      <div class="goal-track">
+        <div class="goal-fill" id="goalBar"></div>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+      <button class="q-btn in" onclick="openTxModal('income')">
+        <div class="q-circle">＋</div>
+        <span>Income</span>
+      </button>
+      <button class="q-btn out" onclick="openTxModal('expense')">
+        <div class="q-circle">－</div>
+        <span>Expense</span>
+      </button>
+      <button class="q-btn tr" onclick="openTxModal('transfer')">
+        <div class="q-circle">⇄</div>
+        <span>Transfer</span>
+      </button>
+    </div>
+
+    <div class="history-bar">
+      <h2>Transactions</h2>
+      <div class="tabs">
+        <button class="tab active" onclick="setFilter('all', this)">All</button>
+        <button class="tab" onclick="setFilter('account', this)">Bank</button>
+        <button class="tab" onclick="setFilter('wallet', this)">Wallet</button>
+      </div>
+    </div>
+
+    <input type="text" class="search-input" id="searchInput" oninput="render()" placeholder="🔍 Search transactions (e.g., Fuel, Salary)..." />
+
+    <div class="tx-list" id="txList"></div>
+  </div>
+
+  <div id="analyseView" class="view-section">
+    <div class="analyse-header">
+      <h2>📊 Financial Analysis</h2>
+      <button class="back-home-btn" onclick="switchView('home')">← Home</button>
+    </div>
+
+    <div class="stat-grid-2">
+      <div class="a-card selected-metric" id="card_income" onclick="selectMetricGraph('income')">
+        <div class="a-card-top">
+          <span>Total Income</span>
+          <span class="tap-hint">GRAPH</span>
+        </div>
+        <strong id="anTotalIn" style="color:var(--green);">₹0</strong>
+      </div>
+
+      <div class="a-card" id="card_expense" onclick="selectMetricGraph('expense')">
+        <div class="a-card-top">
+          <span>Total Expense</span>
+          <span class="tap-hint">GRAPH</span>
+        </div>
+        <strong id="anTotalOut" style="color:var(--red);">₹0</strong>
+      </div>
+
+      <div class="a-card" id="card_netsaving" onclick="selectMetricGraph('netsaving')">
+        <div class="a-card-top">
+          <span>Net Savings</span>
+          <span class="tap-hint">GRAPH</span>
+        </div>
+        <strong id="anNetSave" style="color:var(--gold);">₹0</strong>
+      </div>
+
+      <div class="a-card" id="card_saverate" onclick="selectMetricGraph('saverate')">
+        <div class="a-card-top">
+          <span>Savings Rate</span>
+          <span class="tap-hint">GRAPH</span>
+        </div>
+        <strong id="anSaveRate" style="color:var(--blue);">0%</strong>
+      </div>
+    </div>
+
+    <div class="golden-graph-panel" id="goldenGraphPanel">
+      <div class="graph-head">
+        <div>
+          <div class="graph-title" id="graphTitle">✨ Total Income Trend</div>
+          <div class="graph-subtitle" id="graphSubtitle">Tap any point on the golden chart</div>
+        </div>
+        <div class="graph-readout">
+          <span id="readoutLabel">LATEST</span>
+          <strong id="readoutValue">₹0</strong>
+        </div>
+      </div>
+
+      <div class="svg-box" id="goldenSvgContainer"></div>
+
+      <div class="graph-summary-note" id="graphSummaryNote">
+        Tap any card above to inspect detailed golden analytics.
+      </div>
+    </div>
+
+    <div class="cat-breakdown">
+      <h3>Expense Breakdown by Category</h3>
+      <div id="categoryStatsList"></div>
     </div>
   </div>
 
-  <div class="goal-box">
-    <div class="goal-top">
-      <span>🎯 സേവിംഗ്സ് ലക്ഷ്യം</span>
-      <strong id="goalText">₹0 / ₹50,000</strong>
-    </div>
-    <div class="goal-track">
-      <div class="goal-fill" id="goalBar"></div>
-    </div>
-  </div>
-
-  <div class="quick-grid">
-    <button class="q-btn in" onclick="openTxModal('income')">
-      <div class="q-circle">＋</div>
-      <span>സാലറി / വരവ്</span>
-    </button>
-    <button class="q-btn out" onclick="openTxModal('expense')">
-      <div class="q-circle">－</div>
-      <span>ചെലവ്</span>
-    </button>
-    <button class="q-btn tr" onclick="openTxModal('transfer')">
-      <div class="q-circle">⇄</div>
-      <span>ATM / മാറ്റം</span>
-    </button>
-  </div>
-
-  <div class="history-bar">
-    <h2>ഇടപാടുകൾ</h2>
-    <div class="tabs">
-      <button class="tab active" onclick="setFilter('all', this)">എല്ലാം</button>
-      <button class="tab" onclick="setFilter('account', this)">അക്കൗണ്ട്</button>
-      <button class="tab" onclick="setFilter('wallet', this)">വാലറ്റ്</button>
-    </div>
-  </div>
-
-  <input type="text" class="search-input" id="searchInput" oninput="render()" placeholder="🔍 ഇടപാടുകൾ തിരയുക (ഉദാ: പെട്രോൾ, സാലറി)..." />
-
-  <div class="tx-list" id="txList"></div>
-
-  <!-- Transaction Modal -->
   <div class="backdrop" id="txModal">
     <div class="sheet">
       <div class="sheet-head">
-        <h3 id="txModalTitle">വരവ് ചേർക്കുക</h3>
+        <h3 id="txModalTitle">Add Income</h3>
         <button class="x-btn" onclick="closeModal('txModal')">✕</button>
       </div>
       <form onsubmit="submitTx(event)">
         <div class="field">
-          <label>തുക (Amount ₹)</label>
+          <label>Amount (₹)</label>
           <input type="number" id="txAmount" step="any" min="1" placeholder="0" required />
         </div>
 
         <div class="field" id="sourceGroup">
-          <label id="sourceLabel">അക്കൗണ്ട് തിരഞ്ഞെടുക്കുക</label>
+          <label id="sourceLabel">Select Account</label>
           <select id="txSource">
-            <option value="account">🏦 ബാങ്ക് അക്കൗണ്ട്</option>
-            <option value="wallet">👛 വാലറ്റ് (Wallet)</option>
+            <option value="account">🏦 Bank Account</option>
+            <option value="wallet">👛 Cash Wallet</option>
           </select>
         </div>
 
         <div class="field" id="transferGroup" style="display:none;">
-          <label>മാറ്റുന്ന രീതി</label>
+          <label>Transfer Direction</label>
           <select id="txTransferDir">
-            <option value="acc_to_wal">🏦 ബാങ്ക് ➔ 👛 വാലറ്റ് (ATM പിൻവലിക്കൽ)</option>
-            <option value="wal_to_acc">👛 വാലറ്റ് ➔ 🏦 ബാങ്ക് (നിക്ഷേപം)</option>
+            <option value="acc_to_wal">🏦 Bank ➔ 👛 Wallet (ATM Withdrawal)</option>
+            <option value="wal_to_acc">👛 Wallet ➔ 🏦 Bank (Cash Deposit)</option>
           </select>
         </div>
 
         <div id="catWrapper">
-          <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">കാറ്റഗറി തിരഞ്ഞെടുക്കുക</label>
+          <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;">Select Category</label>
           <div class="cat-grid" id="catGrid">
-            <button type="button" class="cat-chip selected" onclick="selectCat(this, '🍔 ഭക്ഷണം')">🍔 ഭക്ഷണം</button>
-            <button type="button" class="cat-chip" onclick="selectCat(this, '⛽ യാത്ര / പെട്രോൾ')">⛽ യാത്ര</button>
-            <button type="button" class="cat-chip" onclick="selectCat(this, '🛒 പലചരക്ക്')">🛒 പലചരക്ക്</button>
-            <button type="button" class="cat-chip" onclick="selectCat(this, '💡 ബില്ലുകൾ')">💡 ബില്ലുകൾ</button>
-            <button type="button" class="cat-chip" onclick="selectCat(this, '🎁 മറ്റുള്ളവ')">🎁 മറ്റുള്ളവ</button>
+            <button type="button" class="cat-chip selected" onclick="selectCat(this, '🍔 Food')">🍔 Food</button>
+            <button type="button" class="cat-chip" onclick="selectCat(this, '⛽ Travel')">⛽ Travel</button>
+            <button type="button" class="cat-chip" onclick="selectCat(this, '🛒 Grocery')">🛒 Grocery</button>
+            <button type="button" class="cat-chip" onclick="selectCat(this, '💡 Bills')">💡 Bills</button>
+            <button type="button" class="cat-chip" onclick="selectCat(this, '🎁 Other')">🎁 Other</button>
           </div>
         </div>
 
         <div class="field">
-          <label>കുറിപ്പ് (Note)</label>
-          <input type="text" id="txNote" placeholder="വിവരണം എഴുതുക..." required />
+          <label>Note / Description</label>
+          <input type="text" id="txNote" placeholder="Enter details..." required />
         </div>
 
-        <button type="submit" class="primary-btn">സേവ് ചെയ്യുക</button>
+        <button type="submit" class="primary-btn">Save Transaction</button>
       </form>
     </div>
   </div>
 
-  <!-- Edit Balance Modal -->
   <div class="backdrop" id="balanceModal">
     <div class="sheet">
       <div class="sheet-head">
-        <h3>ബാലൻസ് നേരിട്ട് തിരുത്തുക</h3>
+        <h3>Edit Balance Directly</h3>
         <button class="x-btn" onclick="closeModal('balanceModal')">✕</button>
       </div>
       <div class="field">
-        <label>🏦 ബാങ്ക് അക്കൗണ്ട് ബാലൻസ് (₹)</label>
+        <label>🏦 Bank Account Balance (₹)</label>
         <input type="number" id="editAccInput" step="any" />
       </div>
       <div class="field">
-        <label>👛 വാലറ്റ് ബാലൻസ് (₹)</label>
+        <label>👛 Cash Wallet Balance (₹)</label>
         <input type="number" id="editWalInput" step="any" />
       </div>
-      <button class="primary-btn" onclick="saveDirectBalance()">അപ്ഡേറ്റ് ചെയ്യുക</button>
+      <button class="primary-btn" onclick="saveDirectBalance()">Update Balance</button>
     </div>
   </div>
 
-  <!-- Goal Modal -->
   <div class="backdrop" id="goalModal">
     <div class="sheet">
       <div class="sheet-head">
-        <h3>സേവിംഗ്സ് ലക്ഷ്യം</h3>
+        <h3>Savings Goal</h3>
         <button class="x-btn" onclick="closeModal('goalModal')">✕</button>
       </div>
-     <script>
+      <div class="field">
+        <label>Target Amount (₹)</label>
+        <input type="number" id="goalInput" min="1" placeholder="50000" />
+      </div>
+      <button class="primary-btn" onclick="saveGoal()">Save Goal</button>
+    </div>
+  </div>
+
+  <div class="backdrop" id="restoreModal">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>♻️ Restore & Backup Data</h3>
+        <button class="x-btn" onclick="closeModal('restoreModal')">✕</button>
+      </div>
+      <div class="field">
+        <label>Select Saved JSON File (.json)</label>
+        <input type="file" accept=".json" onchange="restoreFromFile(event)" />
+      </div>
+      <div class="field">
+        <label>Or Paste Backup JSON Code Here</label>
+        <textarea id="restoreTextArea" rows="3" placeholder='{"account":...}'></textarea>
+        <button class="primary-btn" onclick="restoreFromText()">♻️ Restore Data</button>
+      </div>
+      <button class="sec-btn" onclick="copyBackupText()">📋 Copy Current Backup Code</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+   <script>
     const STORAGE_KEY = "akbar_money_saver_v1";
     let state = {
       account: 0,
@@ -821,9 +1132,10 @@
     };
 
     let activeTxType = "income";
-    let selectedCat = "🍔 ഭക്ഷണം";
+    let selectedCat = "🍔 Food";
     let currentFilter = "all";
     let hideBalances = false;
+    let activeMetric = "income";
 
     function loadData() {
       try {
@@ -852,6 +1164,9 @@
       hideBalances = !hideBalances;
       document.getElementById("eyeBtn").textContent = hideBalances ? "🙈" : "👁️";
       render();
+      if (document.getElementById("analyseView").classList.contains("active")) {
+        renderAnalyse();
+      }
     }
 
     function showToast(msg) {
@@ -861,15 +1176,315 @@
       setTimeout(() => t.classList.remove("show"), 2300);
     }
 
-    function toggleMenu() {
+    function toggleMenu(e) {
+      if (e) e.stopPropagation();
       document.getElementById("menuDropdown").classList.toggle("show");
     }
 
+    function closeMenu() {
+      document.getElementById("menuDropdown").classList.remove("show");
+    }
+
     document.addEventListener("click", (e) => {
-      if (!e.target.closest(".topbar")) {
-        document.getElementById("menuDropdown").classList.remove("show");
+      if (!e.target.closest(".top-actions")) {
+        closeMenu();
       }
     });
+
+    function switchView(viewName) {
+      closeMenu();
+      document.getElementById("homeView").classList.remove("active");
+      document.getElementById("analyseView").classList.remove("active");
+      document.getElementById("navHomeBtn").classList.remove("active-nav");
+      document.getElementById("navAnalyseBtn").classList.remove("active-nav");
+
+      if (viewName === "analyse") {
+        document.getElementById("analyseView").classList.add("active");
+        document.getElementById("navAnalyseBtn").classList.add("active-nav");
+        renderAnalyse();
+      } else {
+        document.getElementById("homeView").classList.add("active");
+        document.getElementById("navHomeBtn").classList.add("active-nav");
+        render();
+      }
+    }
+
+    function selectMetricGraph(metric) {
+      activeMetric = metric;
+      ["income", "expense", "netsaving", "saverate"].forEach((m) => {
+        const el = document.getElementById("card_" + m);
+        if (el) el.classList.toggle("selected-metric", m === metric);
+      });
+      renderGoldenGraph();
+    }
+
+    function updateGraphReadout(label, valStr) {
+      document.getElementById("readoutLabel").textContent = label;
+      document.getElementById("readoutValue").textContent = valStr;
+    }
+
+    function renderGoldenGraph() {
+      const titleEl = document.getElementById("graphTitle");
+      const subEl = document.getElementById("graphSubtitle");
+      const noteEl = document.getElementById("graphSummaryNote");
+      const svgContainer = document.getElementById("goldenSvgContainer");
+
+      const chronological = [...state.transactions].reverse();
+      let totalIn = 0;
+      let totalOut = 0;
+      state.transactions.forEach((t) => {
+        if (t.type === "income") totalIn += t.amount;
+        if (t.type === "expense") totalOut += t.amount;
+      });
+      const net = totalIn - totalOut;
+      const rate = totalIn > 0 ? Math.max(0, Math.round((net / totalIn) * 100)) : 0;
+
+      if (activeMetric === "saverate") {
+        titleEl.textContent = "✨ Savings Rate & Goal Index";
+        subEl.textContent = "Golden efficiency meter based on income vs savings";
+        updateGraphReadout("SAVINGS RATE", rate + "%");
+
+        const goal = state.savingsGoal || 50000;
+        const totalBal = state.account + state.wallet;
+        const goalPct = Math.max(0, Math.min(100, Math.round((totalBal / goal) * 100)));
+        const radius = 54;
+        const circumference = 2 * Math.PI * radius;
+        const dashOffset = circumference - (rate / 100) * circumference;
+
+        svgContainer.innerHTML = `
+          <svg viewBox="0 0 320 145" width="100%" height="145">
+            <defs>
+              <linearGradient id="goldGaugeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde08d" />
+                <stop offset="50%" stop-color="#f5b942" />
+                <stop offset="100%" stop-color="#d97706" />
+              </linearGradient>
+              <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#f5b942" flood-opacity="0.55" />
+              </filter>
+            </defs>
+            <circle cx="85" cy="74" r="${radius}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="11" />
+            <circle cx="85" cy="74" r="${radius}" fill="none" stroke="url(#goldGaugeGrad)" stroke-width="11"
+              stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}"
+              transform="rotate(-90 85 74)" filter="url(#goldGlow)" />
+            <text x="85" y="72" text-anchor="middle" fill="#f5b942" font-size="20" font-weight="800">${rate}%</text>
+            <text x="85" y="89" text-anchor="middle" fill="#94a3b8" font-size="9.5">SAVED</text>
+
+            <text x="165" y="34" fill="#94a3b8" font-size="10.5">Income Retained</text>
+            <rect x="165" y="40" width="140" height="10" rx="5" fill="rgba(255,255,255,0.08)" />
+            <rect x="165" y="40" width="${Math.max(6, (rate / 100) * 140)}" height="10" rx="5" fill="url(#goldGaugeGrad)" />
+
+            <text x="165" y="74" fill="#94a3b8" font-size="10.5">Goal Completion (${goalPct}%)</text>
+            <rect x="165" y="80" width="140" height="10" rx="5" fill="rgba(255,255,255,0.08)" />
+            <rect x="165" y="80" width="${Math.max(6, (goalPct / 100) * 140)}" height="10" rx="5" fill="url(#goldGaugeGrad)" />
+
+            <text x="165" y="114" fill="#fde08d" font-size="11" font-weight="700">Target: ${formatINR(goal)}</text>
+          </svg>
+        `;
+
+        noteEl.innerHTML = `You are saving <strong>${rate}%</strong> of your total income. Your current net cash (${formatINR(totalBal)}) has reached <strong>${goalPct}%</strong> of your target goal.`;
+        return;
+      }
+
+      let points = [];
+      if (activeMetric === "income") {
+        titleEl.textContent = "✨ Total Income Golden Curve";
+        subEl.textContent = "Tap any golden node to inspect entry amount";
+        const incTxs = chronological.filter((t) => t.type === "income").slice(-8);
+        points = incTxs.map((t) => ({
+          label: t.dateStr.split("•")[0].trim(),
+          val: t.amount,
+          note: t.note
+        }));
+      } else if (activeMetric === "expense") {
+        titleEl.textContent = "✨ Total Expense Golden Bars";
+        subEl.textContent = "Tap any golden bar to view spending details";
+        const expTxs = chronological.filter((t) => t.type === "expense").slice(-8);
+        points = expTxs.map((t) => ({
+          label: t.dateStr.split("•")[0].trim(),
+          val: t.amount,
+          note: t.note
+        }));
+      } else if (activeMetric === "netsaving") {
+        titleEl.textContent = "✨ Net Savings Growth Trajectory";
+        subEl.textContent = "Cumulative balance progression over time";
+        let running = 0;
+        const allRecent = chronological.slice(-8);
+        points = allRecent.map((t) => {
+          if (t.type === "income") running += t.amount;
+          else if (t.type === "expense") running -= t.amount;
+          return {
+            label: t.dateStr.split("•")[0].trim(),
+            val: Math.max(0, running),
+            note: t.note
+          };
+        });
+      }
+
+      if (points.length === 0) {
+        updateGraphReadout("NO DATA", "₹0");
+        svgContainer.innerHTML = `
+          <div style="text-align:center;padding:28px 10px;color:var(--muted);font-size:12px;border:1px dashed rgba(245,185,66,0.25);border-radius:12px;">
+            Add transactions on the Home screen to generate your Golden Graph.
+          </div>
+        `;
+        noteEl.textContent = "No recorded entries found for this metric yet.";
+        return;
+      }
+
+      if (points.length === 1) {
+        points = [{ label: "Start", val: 0, note: "Initial" }, points[0]];
+      }
+
+      const lastPt = points[points.length - 1];
+      updateGraphReadout(lastPt.label.toUpperCase(), formatINR(lastPt.val));
+
+      const W = 320;
+      const H = 140;
+      const padX = 22;
+      const padTop = 18;
+      const padBottom = 24;
+      const chartW = W - padX * 2;
+      const chartH = H - padTop - padBottom;
+      const maxVal = Math.max(...points.map((p) => p.val), 1);
+
+      const coords = points.map((p, i) => {
+        const x = padX + (i / (points.length - 1)) * chartW;
+        const y = padTop + chartH - (p.val / maxVal) * chartH;
+        return { x, y, ...p };
+      });
+
+      if (activeMetric === "expense") {
+        const barW = Math.min(26, (chartW / coords.length) * 0.58);
+        const barsSvg = coords.map((c) => {
+          const barH = Math.max(6, H - padBottom - c.y);
+          const safeNote = escapeHtml(c.note).replace(/'/g, "");
+          return `
+            <g style="cursor:pointer;" onclick="updateGraphReadout('${safeNote}', '${formatINR(c.val)}')">
+              <rect x="${c.x - barW / 2}" y="${c.y}" width="${barW}" height="${barH}" rx="5"
+                fill="url(#goldBarGrad)" filter="url(#goldShadow)" />
+              <text x="${c.x}" y="${H - 7}" text-anchor="middle" fill="#94a3b8" font-size="9">${escapeHtml(c.label)}</text>
+            </g>
+          `;
+        }).join("");
+
+        svgContainer.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
+            <defs>
+              <linearGradient id="goldBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fde08d" />
+                <stop offset="45%" stop-color="#f5b942" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+              <filter id="goldShadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#f5b942" flood-opacity="0.35" />
+              </filter>
+            </defs>
+            <line x1="${padX}" y1="${padTop}" x2="${W - padX}" y2="${padTop}" stroke="rgba(245,185,66,0.12)" stroke-dasharray="3 3" />
+            <line x1="${padX}" y1="${padTop + chartH / 2}" x2="${W - padX}" y2="${padTop + chartH / 2}" stroke="rgba(245,185,66,0.12)" stroke-dasharray="3 3" />
+            <line x1="${padX}" y1="${H - padBottom}" x2="${W - padX}" y2="${H - padBottom}" stroke="rgba(245,185,66,0.25)" />
+            ${barsSvg}
+          </svg>
+        `;
+        noteEl.innerHTML = `Total recorded expense is <strong>${formatINR(totalOut)}</strong> across ${state.transactions.filter(t => t.type === 'expense').length} entries. Tap any golden bar to view its exact amount.`;
+        return;
+      }
+
+      const linePath = coords.map((c, idx) => `${idx === 0 ? "M" : "L"} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${H - padBottom} L ${coords[0].x.toFixed(1)} ${H - padBottom} Z`;
+
+      const dotsSvg = coords.map((c) => {
+        const safeNote = escapeHtml(c.note).replace(/'/g, "");
+        return `
+          <g style="cursor:pointer;" onclick="updateGraphReadout('${safeNote}', '${formatINR(c.val)}')">
+            <circle cx="${c.x}" cy="${c.y}" r="11" fill="transparent" />
+            <circle cx="${c.x}" cy="${c.y}" r="4.5" fill="#0b0d12" stroke="#fde08d" stroke-width="2.5" />
+            <text x="${c.x}" y="${H - 7}" text-anchor="middle" fill="#94a3b8" font-size="9">${escapeHtml(c.label)}</text>
+          </g>
+        `;
+      }).join("");
+
+      svgContainer.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}">
+          <defs>
+            <linearGradient id="goldAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f5b942" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#f5b942" stop-opacity="0.0" />
+            </linearGradient>
+            <linearGradient id="goldStrokeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#d97706" />
+              <stop offset="50%" stop-color="#fde08d" />
+              <stop offset="100%" stop-color="#f5b942" />
+            </linearGradient>
+            <filter id="lineGlow" x="-10%" y="-10%" width="120%" height="120%">
+              <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#f5b942" flood-opacity="0.55" />
+            </filter>
+          </defs>
+
+          <line x1="${padX}" y1="${padTop}" x2="${W - padX}" y2="${padTop}" stroke="rgba(245,185,66,0.12)" stroke-dasharray="3 3" />
+          <line x1="${padX}" y1="${padTop + chartH / 2}" x2="${W - padX}" y2="${padTop + chartH / 2}" stroke="rgba(245,185,66,0.12)" stroke-dasharray="3 3" />
+          <line x1="${padX}" y1="${H - padBottom}" x2="${W - padX}" y2="${H - padBottom}" stroke="rgba(245,185,66,0.25)" />
+
+          <path d="${areaPath}" fill="url(#goldAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="url(#goldStrokeGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#lineGlow)" />
+          ${dotsSvg}
+        </svg>
+      `;
+
+      if (activeMetric === "income") {
+        noteEl.innerHTML = `Total cumulative income stands at <strong>${formatINR(totalIn)}</strong>. Tap any glowing golden dot on the chart to inspect individual deposits.`;
+      } else {
+        noteEl.innerHTML = `Your net retained savings is <strong>${formatINR(net)}</strong> (Total Income minus Total Expenses).`;
+      }
+    }
+       function renderAnalyse() {
+      let totalIn = 0;
+      let totalOut = 0;
+      const catTotals = {};
+
+      state.transactions.forEach((tx) => {
+        if (tx.type === "income") {
+          totalIn += tx.amount;
+        } else if (tx.type === "expense") {
+          totalOut += tx.amount;
+          const label = tx.category || tx.note.split(" ")[0] || "🎁 Other";
+          catTotals[label] = (catTotals[label] || 0) + tx.amount;
+        }
+      });
+
+      const net = totalIn - totalOut;
+      const rate = totalIn > 0 ? Math.max(0, Math.round((net / totalIn) * 100)) : 0;
+
+      document.getElementById("anTotalIn").textContent = formatINR(totalIn);
+      document.getElementById("anTotalOut").textContent = formatINR(totalOut);
+      document.getElementById("anNetSave").textContent = formatINR(net);
+      document.getElementById("anSaveRate").textContent = rate + "%";
+
+      renderGoldenGraph();
+
+      const catListEl = document.getElementById("categoryStatsList");
+      const entries = Object.entries(catTotals).sort((a, b) => b[1] - a[1]);
+
+      if (entries.length === 0) {
+        catListEl.innerHTML = `<div style="color:var(--muted);font-size:12.5px;text-align:center;padding:16px 0;">No expense data available yet.</div>`;
+        return;
+      }
+
+      catListEl.innerHTML = entries.map(([cat, amt]) => {
+        const pct = totalOut > 0 ? Math.round((amt / totalOut) * 100) : 0;
+        return `
+          <div class="cat-row">
+            <div class="cat-row-top">
+              <span>${escapeHtml(cat)}</span>
+              <strong>${formatINR(amt)} (${pct}%)</strong>
+            </div>
+            <div class="cat-bar-bg">
+              <div class="cat-bar-fill" style="width:${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
     function selectCat(el, catName) {
       selectedCat = catName;
@@ -893,23 +1508,23 @@
       const noteInput = document.getElementById("txNote");
 
       if (type === "income") {
-        titleEl.textContent = "💰 സാലറി / വരവ് ചേർക്കുക";
+        titleEl.textContent = "💰 Add Income / Salary";
         sourceGroup.style.display = "block";
         transferGroup.style.display = "none";
         catWrapper.style.display = "none";
-        noteInput.placeholder = "ഉദാ: മാസ ശമ്പളം, ബോണസ്...";
+        noteInput.placeholder = "e.g., Monthly Salary, Bonus...";
       } else if (type === "expense") {
-        titleEl.textContent = "💸 ചെലവ് രേഖപ്പെടുത്തുക";
+        titleEl.textContent = "💸 Add Expense";
         sourceGroup.style.display = "block";
         transferGroup.style.display = "none";
         catWrapper.style.display = "block";
-        noteInput.placeholder = "ഉദാ: പെട്രോൾ, ഹോട്ടൽ, ബിൽ...";
+        noteInput.placeholder = "e.g., Fuel, Dinner, Electricity Bill...";
       } else {
-        titleEl.textContent = "⇄ അക്കൗണ്ട് ⇄ വാലറ്റ് മാറ്റം";
+        titleEl.textContent = "⇄ Bank ⇄ Wallet Transfer";
         sourceGroup.style.display = "none";
         transferGroup.style.display = "block";
         catWrapper.style.display = "none";
-        noteInput.placeholder = "ഉദാ: ATM പിൻവലിക്കൽ";
+        noteInput.placeholder = "e.g., ATM Withdrawal";
       }
 
       document.getElementById("txModal").classList.add("show");
@@ -925,11 +1540,11 @@
       const amount = parseFloat(document.getElementById("txAmount").value);
       if (isNaN(amount) || amount <= 0) return;
 
-      const rawNote = document.getElementById("txNote").value.trim() || "ഇടപാട്";
+      const rawNote = document.getElementById("txNote").value.trim() || "Transaction";
       const note = activeTxType === "expense" ? `${selectedCat.split(" ")[0]} ${rawNote}` : rawNote;
 
       const now = new Date();
-      const dateStr = now.toLocaleDateString("ml-IN", { day: "2-digit", month: "short" }) +
+      const dateStr = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) +
         " • " + now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
 
       let walletType = document.getElementById("txSource").value;
@@ -954,6 +1569,7 @@
       state.transactions.unshift({
         id: Date.now().toString(),
         type: activeTxType,
+        category: activeTxType === "expense" ? selectedCat : "",
         walletType,
         amount,
         note,
@@ -963,13 +1579,13 @@
 
       saveData();
       closeModal("txModal");
-      showToast("വിവരങ്ങൾ സേവ് ചെയ്തു!");
+      showToast("Transaction saved!");
     }
 
     function deleteTx(id) {
       const idx = state.transactions.findIndex((t) => t.id === id);
       if (idx === -1) return;
-      if (!confirm("ഈ ഇടപാട് ഡിലീറ്റ് ചെയ്യണോ? ബാലൻസ് അതിനനുസരിച്ച് മാറും.")) return;
+      if (!confirm("Delete this transaction? Your balance will adjust automatically.")) return;
 
       const tx = state.transactions[idx];
       if (tx.type === "income") {
@@ -990,7 +1606,7 @@
 
       state.transactions.splice(idx, 1);
       saveData();
-      showToast("ഡിലീറ്റ് ചെയ്തു");
+      showToast("Transaction deleted");
     }
 
     function setFilter(filter, btn) {
@@ -1041,14 +1657,14 @@
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty">ഇടപാടുകളൊന്നും കണ്ടെത്തിയില്ല.<br>മുകളിലെ ബട്ടണുകൾ ഉപയോഗിച്ച് വരവോ ചെലവോ ചേർക്കുക.</div>`;
+        listEl.innerHTML = `<div class="empty">No transactions found.<br>Use the buttons above to add income or expenses.</div>`;
         return;
       }
 
       listEl.innerHTML = filtered.map((tx) => {
         let icon = "💰";
         let sign = "+";
-        let placeLabel = tx.walletType === "account" ? "🏦 അക്കൗണ്ട്" : "👛 വാലറ്റ്";
+        let placeLabel = tx.walletType === "account" ? "🏦 Bank" : "👛 Wallet";
 
         if (tx.type === "expense") {
           icon = "💸";
@@ -1056,7 +1672,7 @@
         } else if (tx.type === "transfer") {
           icon = "⇄";
           sign = "";
-          placeLabel = tx.walletType === "acc_to_wal" ? "🏦 അക്കൗണ്ട് ➔ 👛 വാലറ്റ്" : "👛 വാലറ്റ് ➔ 🏦 അക്കൗണ്ട്";
+          placeLabel = tx.walletType === "acc_to_wal" ? "🏦 Bank ➔ 👛 Wallet" : "👛 Wallet ➔ 🏦 Bank";
         }
 
         const amtDisplay = hideBalances ? "••••" : `${sign}${formatINR(tx.amount)}`;
@@ -1086,7 +1702,7 @@
     }
 
     function openEditBalanceModal() {
-      toggleMenu();
+      closeMenu();
       document.getElementById("editAccInput").value = state.account;
       document.getElementById("editWalInput").value = state.wallet;
       document.getElementById("balanceModal").classList.add("show");
@@ -1097,11 +1713,11 @@
       state.wallet = parseFloat(document.getElementById("editWalInput").value) || 0;
       saveData();
       closeModal("balanceModal");
-      showToast("ബാലൻസ് പുതുക്കി!");
+      showToast("Balance updated!");
     }
 
     function openGoalModal() {
-      toggleMenu();
+      closeMenu();
       document.getElementById("goalInput").value = state.savingsGoal;
       document.getElementById("goalModal").classList.add("show");
     }
@@ -1112,34 +1728,40 @@
         state.savingsGoal = g;
         saveData();
         closeModal("goalModal");
-        showToast("സേവിംഗ്സ് ലക്ഷ്യം മാറ്റി!");
+        showToast("Savings goal updated!");
       }
     }
 
-    function openBackupModal() {
-      toggleMenu();
-      document.getElementById("restoreTextArea").value = "";
-      document.getElementById("backupModal").classList.add("show");
+    function quickSaveBackup() {
+      closeMenu();
+      try {
+        const dataStr = JSON.stringify(state, null, 2);
+        const blob = new Blob([dataStr], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `money-saver-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("💾 Backup file saved!");
+      } catch (e) {
+        copyBackupText();
+      }
     }
 
-    function downloadBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `money-saver-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("ബാക്കപ്പ് ഫയൽ തയ്യാറായി!");
+    function openRestoreModal() {
+      closeMenu();
+      document.getElementById("restoreTextArea").value = "";
+      document.getElementById("restoreModal").classList.add("show");
     }
 
     function copyBackupText() {
       const dataStr = JSON.stringify(state);
       navigator.clipboard.writeText(dataStr).then(() => {
-        showToast("ബാക്കപ്പ് കോഡ് കോപ്പി ചെയ്തു!");
+        showToast("📋 Backup code copied!");
       }).catch(() => {
         document.getElementById("restoreTextArea").value = dataStr;
-        showToast("താഴെയുള്ള ബോക്സിൽ നിന്ന് കോപ്പി ചെയ്യുക");
+        showToast("Copy code from the box below");
       });
     }
 
@@ -1153,13 +1775,13 @@
           if (typeof parsed.account === "number" && Array.isArray(parsed.transactions)) {
             state = parsed;
             saveData();
-            closeModal("backupModal");
-            showToast("ഡാറ്റ റീസ്റ്റോർ ചെയ്തു!");
+            closeModal("restoreModal");
+            showToast("♻️ Data restored successfully!");
           } else {
-            alert("ശരിയായ ബാക്കപ്പ് ഫയൽ അല്ല.");
+            alert("Invalid backup file.");
           }
         } catch {
-          alert("ഫയൽ വായിക്കാൻ സാധിച്ചില്ല.");
+          alert("Unable to read file.");
         }
       };
       reader.readAsText(file);
@@ -1171,22 +1793,22 @@
         if (typeof parsed.account === "number" && Array.isArray(parsed.transactions)) {
           state = parsed;
           saveData();
-          closeModal("backupModal");
-          showToast("ഡാറ്റ റീസ്റ്റോർ ചെയ്തു!");
+          closeModal("restoreModal");
+          showToast("♻️ Data restored successfully!");
         } else {
-          alert("ശരിയായ ബാക്കപ്പ് കോഡ് അല്ല.");
+          alert("Invalid backup code.");
         }
       } catch {
-        alert("തെറ്റായ JSON കോഡ്.");
+        alert("Malformed JSON code.");
       }
     }
 
     function resetAllData() {
-      toggleMenu();
-      if (confirm("എല്ലാ കണക്കുകളും പൂർണ്ണമായി ഡിലീറ്റ് ചെയ്യണോ?")) {
+      closeMenu();
+      if (confirm("Are you sure you want to delete all records?")) {
         state = { account: 0, wallet: 0, savingsGoal: 50000, transactions: [] };
         saveData();
-        showToast("എല്ലാ വിവരങ്ങളും നീക്കം ചെയ്തു");
+        showToast("All data cleared");
       }
     }
 
@@ -1194,4 +1816,3 @@
   </script>
 </body>
 </html>
-  
