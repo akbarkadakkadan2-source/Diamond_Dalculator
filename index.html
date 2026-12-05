@@ -1113,7 +1113,7 @@
         <input type="file" accept=".json" onchange="restoreFromFile(event)" />
       </div>
       <div class="field">
-        <label>Or Paste Backup JSON Code Here</label>
+        <label>Backup JSON Code (Copy or Paste Here)</label>
         <textarea id="restoreTextArea" rows="3" placeholder='{"account":...}'></textarea>
         <button class="primary-btn" onclick="restoreFromText()">♻️ Restore Data</button>
       </div>
@@ -1122,7 +1122,7 @@
   </div>
 
   <div class="toast" id="toast"></div>
-   <script>
+    <script>
     const STORAGE_KEY = "akbar_money_saver_v1";
     let state = {
       account: 0,
@@ -1734,18 +1734,21 @@
 
     function quickSaveBackup() {
       closeMenu();
-      try {
-        const dataStr = JSON.stringify(state, null, 2);
-        const blob = new Blob([dataStr], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `money-saver-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast("💾 Backup file saved!");
-      } catch (e) {
-        copyBackupText();
+      const dataStr = JSON.stringify(state);
+      const textArea = document.getElementById("restoreTextArea");
+      textArea.value = dataStr;
+      document.getElementById("restoreModal").classList.add("show");
+      textArea.focus();
+      textArea.select();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(dataStr).then(() => {
+          showToast("📋 Backup code copied & ready!");
+        }).catch(() => {
+          showToast("📋 Tap 'Copy Current Backup Code' below");
+        });
+      } else {
+        showToast("📋 Tap 'Copy Current Backup Code' below");
       }
     }
 
@@ -1757,12 +1760,19 @@
 
     function copyBackupText() {
       const dataStr = JSON.stringify(state);
-      navigator.clipboard.writeText(dataStr).then(() => {
-        showToast("📋 Backup code copied!");
-      }).catch(() => {
-        document.getElementById("restoreTextArea").value = dataStr;
-        showToast("Copy code from the box below");
-      });
+      const textArea = document.getElementById("restoreTextArea");
+      textArea.value = dataStr;
+      textArea.focus();
+      textArea.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(dataStr).then(() => {
+          showToast("📋 Backup code copied!");
+        }).catch(() => {
+          showToast("Copy code from the box above");
+        });
+      } else {
+        showToast("Copy code from the box above");
+      }
     }
 
     function restoreFromFile(event) {
@@ -1816,3 +1826,4 @@
   </script>
 </body>
 </html>
+  
