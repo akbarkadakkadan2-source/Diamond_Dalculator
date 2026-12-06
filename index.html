@@ -3,1886 +3,506 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#F3F6FB" />
   <title>Money Saver Pro</title>
   <style>
     :root {
       --bg: #eef3f9;
-      --surface: #ffffff;
-      --surface-soft: #e6eef8;
-      --border: rgba(15, 23, 42, 0.08);
+      --card: #ffffff;
+      --soft: #e6eef8;
       --primary: #2d9cdb;
-      --primary-dark: #1b76b8;
-      --primary-light: #6ec4f5;
-      --primary-soft: rgba(45, 156, 219, 0.14);
-      --primary-glow: rgba(45, 156, 219, 0.35);
-      --green: #10b981;
-      --red: #f43f5e;
+      --dark: #1b76b8;
+      --light: #6ec4f5;
+      --glow: rgba(45, 156, 219, 0.28);
       --text: #0f172a;
       --muted: #64748b;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: radial-gradient(circle at top right, #e2eefc 0%, var(--bg) 55%, #e8eff8 100%);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 16px 16px 140px;
-      max-width: 480px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      position: relative;
-      z-index: 300;
-    }
-
-    .user-greet h1 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.3px;
-    }
-
-    .user-greet span {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 500;
-      display: block;
-    }
-
-    .top-actions {
-      display: flex;
-      gap: 8px;
-      position: relative;
-    }
-
-    .circle-icon-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      color: var(--text);
-      font-size: 17px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
-
-    .menu-box {
-      position: absolute;
-      top: 48px;
-      right: 0;
-      width: 205px;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 16px;
-      padding: 7px;
-      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.16);
-      display: none;
-      flex-direction: column;
-      gap: 3px;
-      z-index: 400;
-    }
-
-    .menu-box.show { display: flex; }
-
-    .menu-box button {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: var(--text);
-      text-align: left;
-      padding: 9px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 10px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .menu-box button:active {
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-    }
-
-    .menu-divider {
-      height: 1px;
-      background: rgba(15, 23, 42, 0.08);
-      margin: 3px 8px;
-    }
-
-    .menu-box button.danger { color: var(--red); }
-
-    .bottom-right-dock {
-      position: fixed;
-      right: 14px;
-      bottom: 18px;
-      background: rgba(255, 255, 255, 0.65);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(255, 255, 255, 0.95);
-      border-radius: 99px;
-      padding: 6px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
-      z-index: 999;
-      pointer-events: auto;
-    }
-
-    .dock-btn {
-      height: 40px;
-      padding: 0 13px;
-      border-radius: 99px;
-      border: none;
-      background: rgba(255, 255, 255, 0.5);
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: all 0.18s ease;
-      touch-action: manipulation;
-    }
-
-    .dock-btn span {
-      font-size: 11.5px;
-      font-weight: 700;
-    }
-
-    .dock-btn.active {
-      background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-      color: #ffffff;
-      box-shadow: 0 6px 16px var(--primary-glow);
-    }
-
-    .view-section { display: none; }
-    .view-section.active {
-      display: block;
-      animation: fadeIn 0.2s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .pill-tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-    }
-
-    .pill-tab {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 16px;
-      border-radius: 99px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .pill-tab.active {
-      border: 1.5px solid var(--primary);
-      color: var(--primary-dark);
-      background: #ffffff;
-      box-shadow: 0 4px 12px var(--primary-soft);
-    }
-
-    .energy-pill-banner {
-      background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary) 50%, var(--primary-dark) 100%);
-      border-radius: 99px;
-      padding: 10px 18px 10px 11px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #ffffff;
-      margin-bottom: 16px;
-      box-shadow: 0 10px 24px var(--primary-glow);
-    }
-
-    .banner-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .banner-circle-ico {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 19px;
-      font-weight: 900;
-    }
-
-    .banner-title { font-size: 13px; font-weight: 700; }
-    .banner-sub { font-size: 10.5px; opacity: 0.9; }
-    .banner-amount { font-size: 21px; font-weight: 800; }
-
-    .room-cards-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .room-card {
-      background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 62%, var(--primary-light) 100%);
-      border-radius: 22px;
-      padding: 16px;
-      color: #ffffff;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 10px 24px var(--primary-glow);
-    }
-
-    .room-info h3 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
-    .room-bal { font-size: 24px; font-weight: 800; line-height: 1.1; }
-    .room-sub { font-size: 11px; opacity: 0.85; margin-top: 3px; }
-
-    .white-status-pill {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      color: var(--text);
-      border-radius: 18px;
-      padding: 9px 13px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
-    }
-
-    .status-ico-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      display: grid;
-      place-items: center;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
-    .status-text strong { display: block; font-size: 13px; font-weight: 800; }
-    .status-text span { font-size: 10px; color: var(--muted); }
-
-    .add-pill-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .outline-pill-btn {
-      background: var(--surface);
-      border: 1.5px solid var(--primary);
-      color: var(--primary-dark);
-      border-radius: 99px;
-      padding: 10px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
-
-    .outline-pill-btn:active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-        .clean-white-card {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 22px;
-      padding: 15px 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
-    }
-
-    .flow-row {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .flow-col span { font-size: 11px; color: var(--muted); display: block; }
-    .flow-col strong { font-size: 15px; font-weight: 800; }
-
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: var(--surface-soft);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--primary-light), var(--primary-dark));
-      border-radius: 99px;
-      transition: width 0.35s ease;
-    }
-
-    .section-head-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .section-head-row h2 { font-size: 15px; font-weight: 800; }
-
-    .view-all-link {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      background: var(--primary-soft);
-      border: none;
-      padding: 5px 11px;
-      border-radius: 99px;
-      cursor: pointer;
-    }
-
-    .search-input {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      margin-bottom: 11px;
-      outline: none;
-    }
-
-    .tx-list { display: flex; flex-direction: column; gap: 9px; }
-
-    .tx-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
-    }
-
-    .tx-left { display: flex; align-items: center; gap: 11px; min-width: 0; }
-
-    .tx-ico {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: var(--primary-soft);
-      color: var(--primary-dark);
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      flex-shrink: 0;
-    }
-
-    .tx-details { min-width: 0; }
-    .tx-name { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tx-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .tx-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .tx-price { font-size: 14px; font-weight: 800; }
-    .tx-price.income { color: var(--green); }
-    .tx-price.expense { color: var(--red); }
-    .tx-price.transfer { color: var(--primary-dark); }
-    .trash-btn { background: transparent; border: none; color: var(--muted); font-size: 14px; cursor: pointer; }
-
-    .empty {
-      text-align: center;
-      padding: 28px 14px;
-      color: var(--muted);
-      font-size: 12.5px;
-      background: var(--surface);
-      border: 1px dashed rgba(15, 23, 42, 0.15);
-      border-radius: 18px;
-    }
-
-    .bottom-blank-space {
-      height: 85px;
-      width: 100%;
-      pointer-events: none;
-    }
-
-    /* PREMIUM GLASS MODEL ANALYTICS */
-    .glass-showcase-panel {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.38) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      border-radius: 28px;
-      padding: 18px 16px;
-      margin-bottom: 14px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.09), inset 0 1px 1px rgba(255, 255, 255, 0.9);
-    }
-
-    .glass-showcase-panel::before {
-      content: "";
-      position: absolute;
-      top: -40px;
-      left: -30px;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--primary-glow), transparent 70%);
-      pointer-events: none;
-    }
-
-    .glass-showcase-panel::after {
-      content: "";
-      position: absolute;
-      bottom: -45px;
-      right: -25px;
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: radial-gradient(circle, var(--primary-soft), transparent 70%);
-      pointer-events: none;
-    }
-
-    .arc-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .arc-top-bar h3 { font-size: 16px; font-weight: 800; color: var(--text); }
-    .arc-top-bar span { font-size: 11px; color: var(--muted); }
-
-    .glass-pill-badge {
-      background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-      color: #ffffff;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 5px 13px;
-      border-radius: 99px;
-      box-shadow: 0 4px 12px var(--primary-glow);
-    }
-
-    .mode-grid-4 {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .glass-tile {
-      background: rgba(255, 255, 255, 0.65);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1.5px solid rgba(255, 255, 255, 0.85);
-      border-radius: 20px;
-      padding: 12px 4px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
-      transition: all 0.2s ease;
-    }
-
-    .glass-tile.selected {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.75));
-      border-color: var(--primary);
-      box-shadow: 0 10px 22px var(--primary-glow);
-      transform: translateY(-2px);
-    }
-
-    .glass-tile .m-ico { font-size: 19px; margin-bottom: 4px; }
-    .glass-tile .m-lbl { font-size: 10.5px; font-weight: 800; color: var(--muted); display: block; }
-    .glass-tile.selected .m-lbl { color: var(--primary-dark); }
-
-    .glass-graph-card {
-      background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.45) 100%);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1.5px solid rgba(255, 255, 255, 0.92);
-      border-radius: 26px;
-      padding: 16px;
-      margin-bottom: 14px;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
-    }
-
-    .tg-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .tg-title { font-size: 14.5px; font-weight: 800; color: var(--text); }
-    .tg-sub { font-size: 11px; color: var(--muted); }
-
-    .tg-pill {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--primary);
-      color: var(--primary-dark);
-      padding: 5px 12px;
-      border-radius: 14px;
-      text-align: right;
-      box-shadow: 0 4px 12px var(--primary-soft);
-    }
-
-    .tg-pill span { display: block; font-size: 9px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
-    .tg-pill strong { font-size: 13.5px; font-weight: 800; }
-
-    .tg-note {
-      font-size: 11.5px;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      padding: 9px 12px;
-      border-radius: 14px;
-      margin-top: 8px;
-      line-height: 1.4;
-    }
-
-    .schedule-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .sched-box {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .sched-box span { font-size: 11px; color: var(--muted); display: block; margin-bottom: 4px; }
-    .sched-box strong { font-size: 16px; font-weight: 800; color: var(--primary-dark); }
-
-    .swatch-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .swatch-btn {
-      border: 2px solid transparent;
-      border-radius: 14px;
-      padding: 10px 8px;
-      background: var(--surface-soft);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .swatch-dot { width: 28px; height: 28px; border-radius: 50%; }
-
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 1000;
-      padding: 12px;
-    }
-
-    .backdrop.show { display: flex; }
-
-    .sheet {
-      background: var(--surface);
-      border-radius: 26px;
-      width: 100%;
-      max-width: 460px;
-      padding: 20px;
-      box-shadow: 0 -10px 35px rgba(15, 23, 42, 0.18);
-    }
-
-    .sheet-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .sheet-head h3 { font-size: 16px; font-weight: 800; }
-
-    .x-btn {
-      background: var(--surface-soft);
-      border: none;
-      color: var(--text);
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .field { margin-bottom: 12px; }
-    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 12px;
-      border-radius: 14px;
-      font-size: 14px;
-      outline: none;
-    }
-
-    .cat-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .cat-chip {
-      background: var(--surface-soft);
-      border: 1px solid transparent;
-      color: var(--muted);
-      padding: 6px 11px;
-      border-radius: 99px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .cat-chip.selected {
-      background: var(--primary-soft);
-      border-color: var(--primary);
-      color: var(--primary-dark);
-    }
-
-    .primary-btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-      color: #ffffff;
-      border: none;
-      padding: 13px;
-      border-radius: 99px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 8px 20px var(--primary-glow);
-      margin-top: 4px;
-    }
-
-    .sec-btn {
-      width: 100%;
-      background: var(--surface-soft);
-      color: var(--text);
-      border: none;
-      padding: 11px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 8px;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 76px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
-      color: #ffffff;
-      padding: 10px 20px;
-      border-radius: 99px;
-      font-size: 12.5px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 1100;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); max-width: 480px; margin: 0 auto; padding: 16px 16px 130px; min-height: 100vh; }
+
+    /* Header & 3-Dot Menu */
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; position: relative; z-index: 50; }
+    .top h1 { font-size: 21px; font-weight: 800; }
+    .top span { font-size: 11px; color: var(--muted); display: block; }
+    .btns { display: flex; gap: 8px; }
+    .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: none; background: var(--card); font-size: 16px; cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.06); }
+    .menu { position: absolute; top: 45px; right: 0; width: 190px; background: rgba(255,255,255,0.88); backdrop-filter: blur(14px); border-radius: 16px; padding: 6px; box-shadow: 0 12px 30px rgba(0,0,0,0.15); display: none; flex-direction: column; gap: 2px; }
+    .menu.show { display: flex; }
+    .menu button { background: none; border: none; text-align: left; padding: 9px 12px; font-size: 13px; font-weight: 600; border-radius: 10px; cursor: pointer; color: var(--text); }
+    .menu button:active { background: var(--soft); color: var(--dark); }
+
+    /* Bottom-Right Floating Glass Dock */
+    .dock { position: fixed; right: 14px; bottom: 18px; background: rgba(255,255,255,0.68); backdrop-filter: blur(15px); border: 1.5px solid #fff; border-radius: 99px; padding: 5px; display: flex; gap: 5px; box-shadow: 0 10px 25px rgba(0,0,0,0.14); z-index: 99; }
+    .dock button { border: none; background: rgba(255,255,255,0.5); color: var(--muted); padding: 9px 13px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .dock button.active { background: linear-gradient(135deg, var(--light), var(--dark)); color: #fff; box-shadow: 0 4px 12px var(--glow); }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Cards & Banners */
+    .pill-banner { background: linear-gradient(135deg, var(--light), var(--dark)); color: #fff; border-radius: 99px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; box-shadow: 0 8px 20px var(--glow); }
+    .pill-banner strong { font-size: 21px; }
+    .acc-card { background: linear-gradient(125deg, var(--dark), var(--primary), var(--light)); color: #fff; border-radius: 22px; padding: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 8px 20px var(--glow); }
+    .acc-card h3 { font-size: 14px; opacity: 0.9; margin-bottom: 6px; }
+    .acc-card .val { font-size: 23px; font-weight: 800; }
+    .badge-pill { background: rgba(255,255,255,0.92); color: var(--text); padding: 7px 12px; border-radius: 14px; font-size: 12px; font-weight: 800; }
+
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+    .act-btn { background: var(--card); border: 1.5px solid var(--primary); color: var(--dark); padding: 10px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .act-btn:active { background: var(--primary); color: #fff; }
+
+    .white-box { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border: 1px solid #fff; border-radius: 22px; padding: 15px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); }
+    .bar-bg { height: 7px; background: var(--soft); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--light), var(--dark)); transition: width 0.3s; }
+
+    /* Glass Analytics Model */
+    .glass-panel { background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.42)); backdrop-filter: blur(20px); border: 1.5px solid #fff; border-radius: 26px; padding: 16px; margin-bottom: 12px; box-shadow: 0 12px 28px rgba(0,0,0,0.07); }
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
+    .tile { background: rgba(255,255,255,0.7); border: 1.5px solid #fff; border-radius: 18px; padding: 10px 4px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 700; color: var(--muted); }
+    .tile.active { border-color: var(--primary); color: var(--dark); background: #fff; box-shadow: 0 6px 15px var(--glow); }
+    .tile div { font-size: 18px; margin-bottom: 3px; }
+
+    /* Item Breakdown Rows */
+    .item-row { margin-bottom: 11px; }
+    .item-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+    .item-name { font-weight: 700; color: var(--text); }
+    .item-sub { font-size: 10.5px; color: var(--muted); font-weight: 500; }
+
+    /* History & Inputs */
+    .tabs { display: flex; gap: 6px; margin-bottom: 10px; }
+    .tab { background: var(--card); border: 1px solid rgba(0,0,0,0.08); padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .tab.active { border-color: var(--primary); color: var(--dark); }
+    .search { width: 100%; padding: 10px 14px; border-radius: 99px; border: 1px solid rgba(0,0,0,0.08); margin-bottom: 10px; outline: none; }
+    .tx { background: var(--card); border-radius: 16px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 3px 10px rgba(0,0,0,0.03); }
+    .tx-in { color: #10b981; font-weight: 800; }
+    .tx-out { color: #f43f5e; font-weight: 800; }
+    .tx-tr { color: var(--dark); font-weight: 800; }
+
+    /* Modal */
+    .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.5); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 200; padding: 12px; }
+    .modal.show { display: flex; }
+    .sheet { background: var(--card); width: 100%; max-width: 460px; border-radius: 24px; padding: 18px; }
+    .sheet input, .sheet select, .sheet textarea { width: 100%; background: var(--soft); border: none; padding: 11px; border-radius: 12px; margin: 6px 0 12px; font-size: 14px; outline: none; }
+    .btn-main { width: 100%; background: linear-gradient(135deg, var(--light), var(--dark)); color: #fff; border: none; padding: 12px; border-radius: 99px; font-weight: 800; cursor: pointer; }
+    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
+    .swatches button { border: none; padding: 10px; border-radius: 12px; color: #fff; font-weight: 700; cursor: pointer; }
+    .toast { position: fixed; bottom: 75px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 8px 18px; border-radius: 99px; font-size: 12px; opacity: 0; transition: 0.2s; pointer-events: none; z-index: 300; }
     .toast.show { opacity: 1; }
   </style>
 </head>
-  <body>
+<body>
 
-  <div class="topbar">
-    <div class="user-greet" onclick="switchView('home')" style="cursor:pointer;">
-      <h1 id="pageMainTitle">My Wealth</h1>
-      <span>Smart Money Saver</span>
-    </div>
-
-    <div class="top-actions">
-      <button type="button" class="circle-icon-btn" onclick="togglePrivacy()" id="eyeBtn">👁️</button>
-      <button type="button" class="circle-icon-btn" onclick="toggleMenu(event)" id="threeDotBtn">⋮</button>
-
-      <div class="menu-box" id="menuDropdown">
-        <button type="button" onclick="openThemeModal()">🎨 Color Theme</button>
-        <button type="button" onclick="quickSaveBackup()">💾 Save Backup</button>
-        <button type="button" onclick="openRestoreModal()">♻️ Restore Data</button>
-        <div class="menu-divider"></div>
-        <button type="button" onclick="openEditBalanceModal()">✏️ Edit Balance</button>
-        <button type="button" onclick="openGoalModal()">🎯 Savings Goal</button>
-        <button type="button" class="danger" onclick="resetAllData()">🗑️ Reset All</button>
+  <div class="top">
+    <div><h1 id="pageTitle">My Wealth</h1><span>Smart Money Saver</span></div>
+    <div class="btns">
+      <button class="icon-btn" onclick="toggleHide()" id="eyeBtn">👁️</button>
+      <button class="icon-btn" onclick="toggleMenu(event)">⋮</button>
+      <div class="menu" id="menuBox">
+        <button onclick="openModal('themeModal')">🎨 Color Theme</button>
+        <button onclick="saveBackup()">💾 Save Backup</button>
+        <button onclick="openModal('restoreModal')">♻️ Restore Data</button>
+        <button onclick="openEditBal()">✏️ Edit Balance</button>
+        <button onclick="openGoal()">🎯 Savings Goal</button>
+        <button onclick="resetAll()" style="color:#f43f5e;">🗑️ Reset All</button>
       </div>
     </div>
   </div>
 
   <!-- HOME VIEW -->
-  <div id="homeView" class="view-section active">
-    <div class="energy-pill-banner">
-      <div class="banner-left">
-        <div class="banner-circle-ico">₹</div>
-        <div>
-          <div class="banner-title">Total Net Balance</div>
-          <div class="banner-sub" id="goalSubLabel">Goal: ₹50,000</div>
-        </div>
-      </div>
-      <div class="banner-amount" id="totalBalance">₹0</div>
+  <div id="homeView" class="view active">
+    <div class="pill-banner">
+      <div><div style="font-size:12px;opacity:0.9;">Total Net Balance</div><div id="goalSub" style="font-size:10.5px;opacity:0.85;">Goal: ₹50,000</div></div>
+      <strong id="totBal">₹0</strong>
     </div>
 
-    <div class="room-cards-stack">
-      <div class="room-card" onclick="openTxModal('income')">
-        <div class="room-info">
-          <h3>Bank Account</h3>
-          <div class="room-bal" id="accountBalance">₹0</div>
-          <div class="room-sub">Primary Savings</div>
-        </div>
-        <div class="white-status-pill">
-          <div class="status-ico-badge">🏦</div>
-          <div class="status-text">
-            <strong id="bankSharePct">0%</strong>
-            <span>Share</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="room-card" onclick="openTxModal('expense')">
-        <div class="room-info">
-          <h3>Cash Wallet</h3>
-          <div class="room-bal" id="walletBalance">₹0</div>
-          <div class="room-sub">Hand Cash</div>
-        </div>
-        <div class="white-status-pill">
-          <div class="status-ico-badge">👛</div>
-          <div class="status-text">
-            <strong id="walletSharePct">0%</strong>
-            <span>Share</span>
-          </div>
-        </div>
-      </div>
+    <div class="acc-card" onclick="openTx('income')">
+      <div><h3>🏦 Bank Account</h3><div class="val" id="accBal">₹0</div></div>
+      <div class="badge-pill" id="accPct">0%</div>
     </div>
 
-    <div class="add-pill-row">
-      <button type="button" class="outline-pill-btn" onclick="openTxModal('income')">＋ Income</button>
-      <button type="button" class="outline-pill-btn" onclick="openTxModal('expense')">－ Expense</button>
-      <button type="button" class="outline-pill-btn" onclick="openTxModal('transfer')">⇄ Transfer</button>
+    <div class="acc-card" onclick="openTx('expense')">
+      <div><h3>👛 Cash Wallet</h3><div class="val" id="walBal">₹0</div></div>
+      <div class="badge-pill" id="walPct">0%</div>
     </div>
 
-    <div class="clean-white-card">
-      <div class="flow-row">
-        <div class="flow-col">
-          <span>🎯 Savings Goal Progress</span>
-          <strong id="goalText" style="color:var(--primary-dark);">₹0 / ₹50,000</strong>
-        </div>
-        <div class="flow-col" style="text-align:right;">
-          <span>Completed</span>
-          <strong id="goalPctText" style="color:var(--primary);">0%</strong>
-        </div>
+    <div class="actions">
+      <button class="act-btn" onclick="openTx('income')">＋ Income</button>
+      <button class="act-btn" onclick="openTx('expense')">－ Expense</button>
+      <button class="act-btn" onclick="openTx('transfer')">⇄ Transfer</button>
+    </div>
+
+    <div class="white-box">
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;">
+        <span>🎯 Savings Goal</span><span id="goalTxt">₹0 / ₹50,000</span>
       </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="goalBar" style="width:0%"></div>
-      </div>
+      <div class="bar-bg"><div class="bar-fill" id="goalFill" style="width:0%"></div></div>
     </div>
 
-    <div class="section-head-row">
-      <h2>Latest Activity</h2>
-      <button type="button" class="view-all-link" onclick="switchView('history')">All History →</button>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="font-size:14px;">Latest Activity</strong>
+      <button class="tab" onclick="go('history')">All History →</button>
     </div>
-    <div class="tx-list" id="homeRecentList"></div>
-
-    <div class="bottom-blank-space"></div>
+    <div id="recentList"></div>
   </div>
 
-  <!-- ANALYSE VIEW (GLASS MODEL) -->
-  <div id="analyseView" class="view-section">
-    <div class="glass-showcase-panel">
-      <div class="arc-top-bar">
-        <div>
-          <h3 id="arcTitle">Total Income</h3>
-          <span id="arcSub">Glass Dial • Tap tiles below</span>
-        </div>
-        <div class="glass-pill-badge" id="arcBadge">0%</div>
+  <!-- ANALYSE VIEW (GLASS MODEL + DETAILED EXPENSE ITEMS) -->
+  <div id="analyseView" class="view">
+    <div class="glass-panel" style="text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <strong id="dialTitle" style="font-size:15px;">Total Income</strong>
+        <span class="badge-pill" id="dialBadge">0%</span>
       </div>
-      <div id="arcSvgBox" style="position:relative;z-index:2;margin:4px 0;"></div>
+      <div id="arcBox"></div>
     </div>
 
-    <div class="mode-grid-4">
-      <div class="glass-tile selected" id="tile_income" onclick="selectMetricArc('income')">
-        <div class="m-ico">💰</div>
-        <span class="m-lbl">Total In</span>
-      </div>
-      <div class="glass-tile" id="tile_expense" onclick="selectMetricArc('expense')">
-        <div class="m-ico">💸</div>
-        <span class="m-lbl">Total Out</span>
-      </div>
-      <div class="glass-tile" id="tile_netsaving" onclick="selectMetricArc('netsaving')">
-        <div class="m-ico">🏦</div>
-        <span class="m-lbl">Net Save</span>
-      </div>
-      <div class="glass-tile" id="tile_saverate" onclick="selectMetricArc('saverate')">
-        <div class="m-ico">📈</div>
-        <span class="m-lbl">Rate %</span>
-      </div>
+    <div class="tiles">
+      <div class="tile active" id="t_income" onclick="setMetric('income')"><div>💰</div>Total In</div>
+      <div class="tile" id="t_expense" onclick="setMetric('expense')"><div>💸</div>Total Out</div>
+      <div class="tile" id="t_net" onclick="setMetric('net')"><div>🏦</div>Net Save</div>
+      <div class="tile" id="t_rate" onclick="setMetric('rate')"><div>📈</div>Rate %</div>
     </div>
 
-    <div class="glass-graph-card">
-      <div class="tg-head">
-        <div>
-          <div class="tg-title" id="tgTitle">Income Glass Wave</div>
-          <div class="tg-sub" id="tgSub">Tap any glass node on chart</div>
-        </div>
-        <div class="tg-pill">
-          <span id="tgReadoutLabel">LATEST</span>
-          <strong id="tgReadoutVal">₹0</strong>
-        </div>
+    <div class="glass-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div><strong id="gTitle" style="font-size:14px;">Glass Trend Graph</strong><div style="font-size:11px;color:var(--muted);">Tap points to inspect</div></div>
+        <div class="badge-pill" id="gReadout">₹0</div>
       </div>
-
-      <div id="trendSvgBox"></div>
-
-      <div class="tg-note" id="tgNote">
-        Tap any glass tile above to switch analytics view.
-      </div>
+      <div id="graphBox"></div>
     </div>
 
-    <div class="clean-white-card">
-      <div class="section-head-row" style="margin-bottom:4px;">
-        <h2>Monthly Flow Summary</h2>
-        <span class="glass-pill-badge" id="anSaveRateBadge">0% Saved</span>
-      </div>
-      <div class="schedule-grid-2">
-        <div class="sched-box">
-          <span>Total Income</span>
-          <strong id="anTotalIn">₹0</strong>
-        </div>
-        <div class="sched-box">
-          <span>Total Expense</span>
-          <strong id="anTotalOut">₹0</strong>
-        </div>
-      </div>
+    <div class="white-box" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:var(--soft);padding:10px;border-radius:14px;"><div style="font-size:11px;color:var(--muted);">Total Income</div><strong id="sumIn" style="color:#10b981;">₹0</strong></div>
+      <div style="background:var(--soft);padding:10px;border-radius:14px;"><div style="font-size:11px;color:var(--muted);">Total Expense</div><strong id="sumOut" style="color:#f43f5e;">₹0</strong></div>
     </div>
 
-    <div class="clean-white-card">
-      <div class="section-head-row">
-        <h2>Category Breakdown</h2>
+    <!-- Detailed Expense Item Breakdown List -->
+    <div class="white-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <strong style="font-size:14px;">🧾 Expense Item Details</strong>
+        <span id="itemCountBadge" style="font-size:11px;color:var(--muted);font-weight:700;">0 items</span>
       </div>
-      <div id="categoryStatsList"></div>
+      <div id="expenseItemsList"></div>
     </div>
-
-    <div class="bottom-blank-space"></div>
   </div>
 
   <!-- HISTORY VIEW -->
-  <div id="historyView" class="view-section">
-    <div class="pill-tabs">
-      <button type="button" class="pill-tab active" onclick="setFilter('all', this)">All</button>
-      <button type="button" class="pill-tab" onclick="setFilter('account', this)">Bank Account</button>
-      <button type="button" class="pill-tab" onclick="setFilter('wallet', this)">Cash Wallet</button>
+  <div id="historyView" class="view">
+    <div class="tabs">
+      <button class="tab active" onclick="setFilter('all', this)">All</button>
+      <button class="tab" onclick="setFilter('account', this)">Bank</button>
+      <button class="tab" onclick="setFilter('wallet', this)">Wallet</button>
     </div>
-
-    <input type="text" class="search-input" id="searchInput" oninput="renderHistory()" placeholder="🔍 Search transactions (e.g., Fuel, Salary)..." />
-
-    <div class="tx-list" id="txList"></div>
-
-    <div class="bottom-blank-space"></div>
+    <input class="search" id="searchBox" oninput="renderHistory()" placeholder="🔍 Search transactions..." />
+    <div id="fullList"></div>
   </div>
 
-  <!-- Bottom-Right Floating Glass Navigation Dock -->
-  <div class="bottom-right-dock">
-    <button type="button" class="dock-btn active" id="dockHomeBtn" onclick="switchView('home')">
-      🏠<span>Home</span>
-    </button>
-    <button type="button" class="dock-btn" id="dockAnalyseBtn" onclick="switchView('analyse')">
-      📊<span>Analyse</span>
-    </button>
-    <button type="button" class="dock-btn" id="dockHistoryBtn" onclick="switchView('history')">
-      📜<span>History</span>
-    </button>
+  <!-- Floating Glass Dock -->
+  <div class="dock">
+    <button class="active" id="d_home" onclick="go('home')">🏠 Home</button>
+    <button id="d_analyse" onclick="go('analyse')">📊 Analyse</button>
+    <button id="d_history" onclick="go('history')">📜 History</button>
   </div>
+    <!-- Modals -->
+  <div class="modal" id="txModal"><div class="sheet">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong id="txTitle">Add</strong><button onclick="closeModal('txModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
+    <form onsubmit="addTx(event)">
+      <input type="number" id="txAmt" step="any" min="1" placeholder="Amount (₹)" required />
+      <select id="txAcc"><option value="account">🏦 Bank Account</option><option value="wallet">👛 Cash Wallet</option></select>
+      <select id="txDir" style="display:none;"><option value="a2w">🏦 Bank ➔ 👛 Wallet</option><option value="w2a">👛 Wallet ➔ 🏦 Bank</option></select>
+      <input type="text" id="txNote" placeholder="Item / Note (e.g. Salary, Petrol, Grocery)" required />
+      <button type="submit" class="btn-main">Save</button>
+    </form>
+  </div></div>
 
-  <!-- Color Theme Modal -->
-  <div class="backdrop" id="themeModal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3>🎨 Choose Color Theme</h3>
-        <button type="button" class="x-btn" onclick="closeModal('themeModal')">✕</button>
-      </div>
-      <div class="swatch-grid">
-        <button type="button" class="swatch-btn" onclick="applyTheme('#2d9cdb', '#1b76b8', '#6ec4f5')">
-          <div class="swatch-dot" style="background:linear-gradient(135deg,#6ec4f5,#1b76b8);"></div>
-          Sky Blue
-        </button>
-        <button type="button" class="swatch-btn" onclick="applyTheme('#e5a93c', '#b47814', '#fcd378')">
-          <div class="swatch-dot" style="background:linear-gradient(135deg,#fcd378,#b47814);"></div>
-          Royal Gold
-        </button>
-        <button type="button" class="swatch-btn" onclick="applyTheme('#10b981', '#047857', '#6ee7b7')">
-          <div class="swatch-dot" style="background:linear-gradient(135deg,#6ee7b7,#047857);"></div>
-          Emerald
-        </button>
-        <button type="button" class="swatch-btn" onclick="applyTheme('#8b5cf6', '#5b21b6', '#c4b5fd')">
-          <div class="swatch-dot" style="background:linear-gradient(135deg,#c4b5fd,#5b21b6);"></div>
-          Purple
-        </button>
-        <button type="button" class="swatch-btn" onclick="applyTheme('#f43f5e', '#be123c', '#fda4af')">
-          <div class="swatch-dot" style="background:linear-gradient(135deg,#fda4af,#be123c);"></div>
-          Rose Pink
-        </button>
-        <button type="button" class="swatch-btn" onclick="applyTheme('#0d9488', '#115e59', '#5eead4')">
-          <div class="swatch-dot" style="background:linear-gradient(135deg,#5eead4,#115e59);"></div>
-          Ocean Teal
-        </button>
-      </div>
-      <div class="field">
-        <label>Or Pick Any Custom Color</label>
-        <input type="color" id="customColorPicker" value="#2d9cdb" onchange="applyCustomHex(this.value)" style="height:46px;padding:4px;" />
-      </div>
-      <button type="button" class="primary-btn" onclick="closeModal('themeModal')">Done</button>
+  <div class="modal" id="themeModal"><div class="sheet">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>🎨 Choose Color Theme</strong><button onclick="closeModal('themeModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
+    <div class="swatches">
+      <button style="background:#2d9cdb;" onclick="setTheme('#2d9cdb','#1b76b8','#6ec4f5')">Blue</button>
+      <button style="background:#d97706;" onclick="setTheme('#e5a93c','#b47814','#fcd378')">Gold</button>
+      <button style="background:#10b981;" onclick="setTheme('#10b981','#047857','#6ee7b7')">Green</button>
+      <button style="background:#8b5cf6;" onclick="setTheme('#8b5cf6','#5b21b6','#c4b5fd')">Purple</button>
+      <button style="background:#f43f5e;" onclick="setTheme('#f43f5e','#be123c','#fda4af')">Rose</button>
+      <button style="background:#0d9488;" onclick="setTheme('#0d9488','#115e59','#5eead4')">Teal</button>
     </div>
-  </div>
+    <button class="btn-main" onclick="closeModal('themeModal')">Done</button>
+  </div></div>
 
-  <!-- Transaction Modal -->
-  <div class="backdrop" id="txModal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3 id="txModalTitle">Add Income</h3>
-        <button type="button" class="x-btn" onclick="closeModal('txModal')">✕</button>
-      </div>
-      <form onsubmit="submitTx(event)">
-        <div class="field">
-          <label>Amount (₹)</label>
-          <input type="number" id="txAmount" step="any" min="1" placeholder="0" required />
-        </div>
-        <div class="field" id="sourceGroup">
-          <label>Select Account</label>
-          <select id="txSource">
-            <option value="account">🏦 Bank Account</option>
-            <option value="wallet">👛 Cash Wallet</option>
-          </select>
-        </div>
-        <div class="field" id="transferGroup" style="display:none;">
-          <label>Transfer Direction</label>
-          <select id="txTransferDir">
-            <option value="acc_to_wal">🏦 Bank ➔ 👛 Wallet (ATM)</option>
-            <option value="wal_to_acc">👛 Wallet ➔ 🏦 Bank (Deposit)</option>
-          </select>
-        </div>
-        <div id="catWrapper">
-          <label style="display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:600;">Select Category</label>
-          <div class="cat-grid" id="catGrid">
-            <button type="button" class="cat-chip selected" onclick="selectCat(this, '🍔 Food')">🍔 Food</button>
-            <button type="button" class="cat-chip" onclick="selectCat(this, '⛽ Travel')">⛽ Travel</button>
-            <button type="button" class="cat-chip" onclick="selectCat(this, '🛒 Grocery')">🛒 Grocery</button>
-            <button type="button" class="cat-chip" onclick="selectCat(this, '💡 Bills')">💡 Bills</button>
-            <button type="button" class="cat-chip" onclick="selectCat(this, '🎁 Other')">🎁 Other</button>
-          </div>
-        </div>
-        <div class="field">
-          <label>Note / Description</label>
-          <input type="text" id="txNote" placeholder="Enter details..." required />
-        </div>
-        <button type="submit" class="primary-btn">Save Transaction</button>
-      </form>
-    </div>
-  </div>
+  <div class="modal" id="balModal"><div class="sheet">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>Edit Balance</strong><button onclick="closeModal('balModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
+    <label style="font-size:12px;">Bank Account (₹)</label><input type="number" id="inAcc" step="any" />
+    <label style="font-size:12px;">Cash Wallet (₹)</label><input type="number" id="inWal" step="any" />
+    <button class="btn-main" onclick="saveBal()">Update</button>
+  </div></div>
 
-  <!-- Edit Balance, Goal & Restore Modals -->
-  <div class="backdrop" id="balanceModal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3>Edit Balance Directly</h3>
-        <button type="button" class="x-btn" onclick="closeModal('balanceModal')">✕</button>
-      </div>
-      <div class="field">
-        <label>🏦 Bank Account Balance (₹)</label>
-        <input type="number" id="editAccInput" step="any" />
-      </div>
-      <div class="field">
-        <label>👛 Cash Wallet Balance (₹)</label>
-        <input type="number" id="editWalInput" step="any" />
-      </div>
-      <button type="button" class="primary-btn" onclick="saveDirectBalance()">Update Balance</button>
-    </div>
-  </div>
+  <div class="modal" id="goalModal"><div class="sheet">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>Savings Goal</strong><button onclick="closeModal('goalModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
+    <input type="number" id="inGoal" min="1" placeholder="Target Amount (₹)" />
+    <button class="btn-main" onclick="saveGoal()">Save Goal</button>
+  </div></div>
 
-  <div class="backdrop" id="goalModal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3>Savings Goal</h3>
-        <button type="button" class="x-btn" onclick="closeModal('goalModal')">✕</button>
-      </div>
-      <div class="field">
-        <label>Target Amount (₹)</label>
-        <input type="number" id="goalInput" min="1" placeholder="50000" />
-      </div>
-      <button type="button" class="primary-btn" onclick="saveGoal()">Save Goal</button>
-    </div>
-  </div>
-
-  <div class="backdrop" id="restoreModal">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h3>♻️ Backup & Restore</h3>
-        <button type="button" class="x-btn" onclick="closeModal('restoreModal')">✕</button>
-      </div>
-      <div class="field">
-        <label>Select Saved JSON File (.json)</label>
-        <input type="file" accept=".json" onchange="restoreFromFile(event)" />
-      </div>
-      <div class="field">
-        <label>Backup JSON Code (Copy or Paste Here)</label>
-        <textarea id="restoreTextArea" rows="3" placeholder='{"account":...}'></textarea>
-        <button type="button" class="primary-btn" onclick="restoreFromText()">♻️ Restore Data</button>
-      </div>
-      <button type="button" class="sec-btn" onclick="copyBackupText()">📋 Copy Current Backup Code</button>
-    </div>
-  </div>
+  <div class="modal" id="restoreModal"><div class="sheet">
+    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>♻️ Backup & Restore</strong><button onclick="closeModal('restoreModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
+    <textarea id="bkArea" rows="3" placeholder="Paste or copy backup JSON code..."></textarea>
+    <button class="btn-main" onclick="doRestore()">♻️ Restore Now</button>
+  </div></div>
 
   <div class="toast" id="toast"></div>
-       <script>
-    const STORAGE_KEY = "akbar_money_saver_v1";
-    const THEME_KEY = "akbar_money_theme_v1";
 
-    let state = {
-      account: 0,
-      wallet: 0,
-      savingsGoal: 50000,
-      transactions: []
-    };
+  <script>
+    const KEY = "akbar_money_saver_v1";
+    const TKEY = "akbar_money_theme_v1";
+    let db = { account: 0, wallet: 0, savingsGoal: 50000, transactions: [] };
+    let txMode = "income", filter = "all", hide = false, metric = "income";
+    let theme = { p: "#2d9cdb", d: "#1b76b8", l: "#6ec4f5" };
 
-    let activeTxType = "income";
-    let selectedCat = "🍔 Food";
-    let currentFilter = "all";
-    let hideBalances = false;
-    let activeArcMetric = "income";
-    let currentThemeColors = { main: "#2d9cdb", dark: "#1b76b8", light: "#6ec4f5" };
-
-    function hexToRgb(hex) {
-      const clean = hex.replace("#", "");
-      const num = parseInt(clean, 16);
-      return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
-    }
-
-    function shadeHex(hex, percent) {
-      const rgb = hexToRgb(hex);
-      const t = percent < 0 ? 0 : 255;
-      const p = Math.abs(percent);
-      const nr = Math.round((t - rgb.r) * p) + rgb.r;
-      const ng = Math.round((t - rgb.g) * p) + rgb.g;
-      const nb = Math.round((t - rgb.b) * p) + rgb.b;
-      return "#" + ((1 << 24) + (nr << 16) + (ng << 8) + nb).toString(16).slice(1);
-    }
-
-    function applyTheme(main, dark, light, silent) {
-      currentThemeColors = { main: main, dark: dark, light: light };
-      const rgb = hexToRgb(main);
-      const root = document.documentElement.style;
-      root.setProperty("--primary", main);
-      root.setProperty("--primary-dark", dark);
-      root.setProperty("--primary-light", light);
-      root.setProperty("--primary-soft", "rgba(" + rgb.r + "," + rgb.g + "," + rgb.b + ",0.14)");
-      root.setProperty("--primary-glow", "rgba(" + rgb.r + "," + rgb.g + "," + rgb.b + ",0.35)");
-      localStorage.setItem(THEME_KEY, JSON.stringify(currentThemeColors));
-      if (document.getElementById("analyseView").classList.contains("active")) {
-        renderAnalyse();
-      }
-      if (!silent) showToast("🎨 Theme updated!");
-    }
-
-    function applyCustomHex(hex) {
-      applyTheme(hex, shadeHex(hex, -0.28), shadeHex(hex, 0.32), false);
-    }
-
-    function loadTheme() {
+    function init() {
       try {
-        const savedTheme = localStorage.getItem(THEME_KEY);
-        if (savedTheme) {
-          const t = JSON.parse(savedTheme);
-          applyTheme(t.main, t.dark, t.light, true);
-        }
-      } catch (e) {}
-    }
-
-    function openThemeModal() {
-      closeMenu();
-      document.getElementById("customColorPicker").value = currentThemeColors.main;
-      document.getElementById("themeModal").classList.add("show");
-    }
-
-    function selectMetricArc(metric) {
-      activeArcMetric = metric;
-      const list = ["income", "expense", "netsaving", "saverate"];
-      for (let i = 0; i < list.length; i++) {
-        const m = list[i];
-        const tile = document.getElementById("tile_" + m);
-        if (tile) tile.classList.toggle("selected", m === metric);
-      }
-      renderArcGauge();
-      renderTrendGraph();
-    }
-
-    function updateTgReadout(label, val) {
-      document.getElementById("tgReadoutLabel").textContent = label;
-      document.getElementById("tgReadoutVal").textContent = val;
-    }
-
-    function renderArcGauge() {
-      let totalIn = 0;
-      let totalOut = 0;
-      for (let i = 0; i < state.transactions.length; i++) {
-        const t = state.transactions[i];
-        if (t.type === "income") totalIn += t.amount;
-        if (t.type === "expense") totalOut += t.amount;
-      }
-      const net = Math.max(0, totalIn - totalOut);
-      const rate = totalIn > 0 ? Math.max(0, Math.min(100, Math.round((net / totalIn) * 100))) : 0;
-      const goal = state.savingsGoal || 50000;
-
-      let title = "Total Income";
-      let sub = "Glass Dial • Cumulative earnings";
-      let displayVal = formatINR(totalIn);
-      let pct = totalIn > 0 ? Math.min(100, Math.round((totalIn / Math.max(goal, totalIn)) * 100)) : 0;
-
-      if (activeArcMetric === "expense") {
-        title = "Total Expense";
-        sub = "Glass Dial • Spending ratio";
-        displayVal = formatINR(totalOut);
-        pct = totalIn > 0 ? Math.min(100, Math.round((totalOut / totalIn) * 100)) : (totalOut > 0 ? 65 : 0);
-      } else if (activeArcMetric === "netsaving") {
-        title = "Net Savings";
-        sub = "Glass Dial • Goal progress";
-        displayVal = formatINR(net);
-        pct = Math.min(100, Math.round((net / goal) * 100));
-      } else if (activeArcMetric === "saverate") {
-        title = "Savings Rate";
-        sub = "Glass Dial • Retention index";
-        displayVal = rate + "%";
-        pct = rate;
-      }
-
-      document.getElementById("arcTitle").textContent = title;
-      document.getElementById("arcSub").textContent = sub;
-      document.getElementById("arcBadge").textContent = pct + "%";
-
-      const cx = 150, cy = 118, r = 88;
-      const totalTicks = 42;
-      const filledTicks = Math.round((pct / 100) * totalTicks);
-      let ticksSvg = "";
-
-      for (let i = 0; i <= totalTicks; i++) {
-        const angleDeg = 180 + (i / totalTicks) * 180;
-        const rad = (angleDeg * Math.PI) / 180;
-        const x1 = cx + (r - 11) * Math.cos(rad);
-        const y1 = cy + (r - 11) * Math.sin(rad);
-        const x2 = cx + (r - 2) * Math.cos(rad);
-        const y2 = cy + (r - 2) * Math.sin(rad);
-        const strokeCol = i <= filledTicks ? currentThemeColors.main : "rgba(148,163,184,0.35)";
-        ticksSvg += '<line x1="' + x1.toFixed(1) + '" y1="' + y1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="' + strokeCol + '" stroke-width="2" stroke-linecap="round" />';
-      }
-
-      const arcLength = Math.PI * r;
-      const dashOffset = arcLength - (pct / 100) * arcLength;
-      const knobAngle = Math.PI + (pct / 100) * Math.PI;
-      const kx = cx + (r + 11) * Math.cos(knobAngle);
-      const ky = cy + (r + 11) * Math.sin(knobAngle);
-
-      document.getElementById("arcSvgBox").innerHTML =
-        '<svg viewBox="0 0 300 144" width="100%" height="144">' +
-          '<defs>' +
-            '<linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
-              '<stop offset="0%" stop-color="' + currentThemeColors.dark + '" />' +
-              '<stop offset="100%" stop-color="' + currentThemeColors.light + '" />' +
-            '</linearGradient>' +
-            '<filter id="glassArcGlow" x="-20%" y="-20%" width="140%" height="140%">' +
-              '<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="' + currentThemeColors.main + '" flood-opacity="0.45" />' +
-            '</filter>' +
-          '</defs>' +
-          ticksSvg +
-          '<path d="M ' + (cx - (r + 11)) + ' ' + cy + ' A ' + (r + 11) + ' ' + (r + 11) + ' 0 0 1 ' + (cx + (r + 11)) + ' ' + cy + '" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="11" stroke-linecap="round" />' +
-          '<path d="M ' + (cx - (r + 11)) + ' ' + cy + ' A ' + (r + 11) + ' ' + (r + 11) + ' 0 0 1 ' + (cx + (r + 11)) + ' ' + cy + '" fill="none" stroke="url(#arcGrad)" stroke-width="11" stroke-linecap="round" stroke-dasharray="' + arcLength + '" stroke-dashoffset="' + dashOffset + '" filter="url(#glassArcGlow)" />' +
-          '<circle cx="' + kx.toFixed(1) + '" cy="' + ky.toFixed(1) + '" r="9" fill="#ffffff" stroke="' + currentThemeColors.main + '" stroke-width="3.5" />' +
-          '<text x="' + cx + '" y="' + (cy - 20) + '" text-anchor="middle" fill="#0f172a" font-size="24" font-weight="800">' + displayVal + '</text>' +
-          '<text x="' + cx + '" y="' + (cy - 3) + '" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600">' + title + '</text>' +
-          '<text x="36" y="138" fill="#64748b" font-size="10" font-weight="700">0%</text>' +
-          '<text x="244" y="138" fill="#64748b" font-size="10" font-weight="700">100%</text>' +
-        '</svg>';
-    }
-
-    function renderTrendGraph() {
-      const titleEl = document.getElementById("tgTitle");
-      const subEl = document.getElementById("tgSub");
-      const noteEl = document.getElementById("tgNote");
-      const box = document.getElementById("trendSvgBox");
-
-      const chrono = state.transactions.slice().reverse();
-      let totalIn = 0;
-      let totalOut = 0;
-      for (let i = 0; i < state.transactions.length; i++) {
-        const t = state.transactions[i];
-        if (t.type === "income") totalIn += t.amount;
-        if (t.type === "expense") totalOut += t.amount;
-      }
-      const net = Math.max(0, totalIn - totalOut);
-      const rate = totalIn > 0 ? Math.max(0, Math.round((net / totalIn) * 100)) : 0;
-
-      let points = [];
-      if (activeArcMetric === "income") {
-        titleEl.textContent = "Income Glass Wave";
-        subEl.textContent = "Tap any glass node on chart";
-        const inc = chrono.filter(function(t) { return t.type === "income"; }).slice(-7);
-        points = inc.map(function(t) {
-          return { label: t.dateStr.split("•")[0].trim(), val: t.amount, note: t.note };
-        });
-      } else if (activeArcMetric === "expense") {
-        titleEl.textContent = "Expense Glass Pillars";
-        subEl.textContent = "Tap any glass bar to inspect";
-        const exp = chrono.filter(function(t) { return t.type === "expense"; }).slice(-7);
-        points = exp.map(function(t) {
-          return { label: t.dateStr.split("•")[0].trim(), val: t.amount, note: t.note };
-        });
-      } else if (activeArcMetric === "netsaving") {
-        titleEl.textContent = "Net Savings Glass Curve";
-        subEl.textContent = "Cumulative balance trajectory";
-        let run = 0;
-        const rec = chrono.slice(-7);
-        points = rec.map(function(t) {
-          if (t.type === "income") run += t.amount;
-          else if (t.type === "expense") run -= t.amount;
-          return { label: t.dateStr.split("•")[0].trim(), val: Math.max(0, run), note: t.note };
-        });
-      } else {
-        titleEl.textContent = "Retention Glass Comparison";
-        subEl.textContent = "Income vs Expense vs Saved";
-        points = [
-          { label: "Income", val: totalIn, note: "Total In" },
-          { label: "Expense", val: totalOut, note: "Total Out" },
-          { label: "Saved", val: net, note: "Net Save" }
-        ];
-      }
-
-      if (points.length === 0 || (activeArcMetric === "saverate" && totalIn === 0 && totalOut === 0)) {
-        updateTgReadout("NO DATA", "₹0");
-        box.innerHTML = '<div style="text-align:center;padding:24px 10px;color:var(--muted);font-size:12px;background:rgba(255,255,255,0.55);border-radius:14px;">Add transactions on Home to generate Glass Analytics.</div>';
-        noteEl.textContent = "No records found for this metric yet.";
-        return;
-      }
-
-      if (points.length === 1) {
-        points = [{ label: "Start", val: 0, note: "Initial" }, points[0]];
-      }
-
-      const last = points[points.length - 1];
-      updateTgReadout(last.note.slice(0, 12), formatINR(last.val));
-
-      const W = 310, H = 138, padX = 22, padTop = 16, padBot = 24;
-      const cW = W - padX * 2, cH = H - padTop - padBot;
-      let maxV = 1;
-      for (let i = 0; i < points.length; i++) {
-        if (points[i].val > maxV) maxV = points[i].val;
-      }
-
-      const coords = points.map(function(p, i) {
-        return {
-          x: padX + (i / (points.length - 1)) * cW,
-          y: padTop + cH - (p.val / maxV) * cH,
-          label: p.label,
-          val: p.val,
-          note: p.note
-        };
-      });
-
-      if (activeArcMetric === "expense" || activeArcMetric === "saverate") {
-        const barW = Math.min(34, (cW / coords.length) * 0.56);
-        let bars = "";
-        for (let i = 0; i < coords.length; i++) {
-          const c = coords[i];
-          const bH = Math.max(8, H - padBot - c.y);
-          const sNote = escapeHtml(c.note).replace(/'/g, "");
-          bars +=
-            '<g style="cursor:pointer;" onclick="updateTgReadout(\'' + sNote + '\', \'' + formatINR(c.val) + '\')">' +
-              '<rect x="' + (c.x - barW / 2) + '" y="' + c.y + '" width="' + barW + '" height="' + bH + '" rx="8" fill="url(#glassBarGrad)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" filter="url(#glassDrop)" />' +
-              '<text x="' + c.x + '" y="' + (H - 7) + '" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">' + escapeHtml(c.label) + '</text>' +
-            '</g>';
-        }
-
-        box.innerHTML =
-          '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '">' +
-            '<defs>' +
-              '<linearGradient id="glassBarGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
-                '<stop offset="0%" stop-color="' + currentThemeColors.light + '" stop-opacity="0.95" />' +
-                '<stop offset="100%" stop-color="' + currentThemeColors.dark + '" stop-opacity="0.72" />' +
-              '</linearGradient>' +
-              '<filter id="glassDrop" x="-20%" y="-20%" width="140%" height="140%">' +
-                '<feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="' + currentThemeColors.main + '" flood-opacity="0.3" />' +
-              '</filter>' +
-            '</defs>' +
-            '<line x1="' + padX + '" y1="' + padTop + '" x2="' + (W - padX) + '" y2="' + padTop + '" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3" />' +
-            '<line x1="' + padX + '" y1="' + (padTop + cH / 2) + '" x2="' + (W - padX) + '" y2="' + (padTop + cH / 2) + '" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3" />' +
-            '<line x1="' + padX + '" y1="' + (H - padBot) + '" x2="' + (W - padX) + '" y2="' + (H - padBot) + '" stroke="rgba(148,163,184,0.5)" />' +
-            bars +
-          '</svg>';
-
-        noteEl.innerHTML = activeArcMetric === "expense"
-          ? "Total recorded spending is <strong>" + formatINR(totalOut) + "</strong>. Tap any glass pillar to inspect."
-          : "You have retained <strong>" + rate + "%</strong> (" + formatINR(net) + ") of your total income.";
-        return;
-      }
-
-      let dPath = "M " + coords[0].x.toFixed(1) + " " + coords[0].y.toFixed(1);
-      for (let i = 0; i < coords.length - 1; i++) {
-        const cxMid = (coords[i].x + coords[i + 1].x) / 2;
-        dPath += " C " + cxMid.toFixed(1) + " " + coords[i].y.toFixed(1) + ", " + cxMid.toFixed(1) + " " + coords[i + 1].y.toFixed(1) + ", " + coords[i + 1].x.toFixed(1) + " " + coords[i + 1].y.toFixed(1);
-      }
-      const areaD = dPath + " L " + coords[coords.length - 1].x.toFixed(1) + " " + (H - padBot) + " L " + coords[0].x.toFixed(1) + " " + (H - padBot) + " Z";
-
-      let dots = "";
-      for (let i = 0; i < coords.length; i++) {
-        const c = coords[i];
-        const sNote = escapeHtml(c.note).replace(/'/g, "");
-        dots +=
-          '<g style="cursor:pointer;" onclick="updateTgReadout(\'' + sNote + '\', \'' + formatINR(c.val) + '\')">' +
-            '<circle cx="' + c.x + '" cy="' + c.y + '" r="12" fill="transparent" />' +
-            '<circle cx="' + c.x + '" cy="' + c.y + '" r="5" fill="#ffffff" stroke="' + currentThemeColors.dark + '" stroke-width="2.5" />' +
-            '<text x="' + c.x + '" y="' + (H - 7) + '" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">' + escapeHtml(c.label) + '</text>' +
-          '</g>';
-      }
-
-      box.innerHTML =
-        '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" height="' + H + '">' +
-          '<defs>' +
-            '<linearGradient id="glassAreaGrad" x1="0%" y1="0%" x2="0%" y2="100%">' +
-              '<stop offset="0%" stop-color="' + currentThemeColors.main + '" stop-opacity="0.42" />' +
-              '<stop offset="100%" stop-color="' + currentThemeColors.light + '" stop-opacity="0.04" />' +
-            '</linearGradient>' +
-            '<linearGradient id="glassLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">' +
-              '<stop offset="0%" stop-color="' + currentThemeColors.dark + '" />' +
-              '<stop offset="100%" stop-color="' + currentThemeColors.light + '" />' +
-            '</linearGradient>' +
-          '</defs>' +
-          '<line x1="' + padX + '" y1="' + padTop + '" x2="' + (W - padX) + '" y2="' + padTop + '" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3" />' +
-          '<line x1="' + padX + '" y1="' + (padTop + cH / 2) + '" x2="' + (W - padX) + '" y2="' + (padTop + cH / 2) + '" stroke="rgba(148,163,184,0.3)" stroke-dasharray="3 3" />' +
-          '<line x1="' + padX + '" y1="' + (H - padBot) + '" x2="' + (W - padX) + '" y2="' + (H - padBot) + '" stroke="rgba(148,163,184,0.5)" />' +
-          '<path d="' + areaD + '" fill="url(#glassAreaGrad)" />' +
-          '<path d="' + dPath + '" fill="none" stroke="url(#glassLineGrad)" stroke-width="3.2" stroke-linecap="round" />' +
-          dots +
-        '</svg>';
-
-      noteEl.innerHTML = activeArcMetric === "income"
-        ? "Total cumulative income is <strong>" + formatINR(totalIn) + "</strong>. Tap any glass circle on the wave."
-        : "Net retained balance stands at <strong>" + formatINR(net) + "</strong> across your recent activity.";
-    }    function loadData() {
-      loadTheme();
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          state.account = parsed.account || 0;
-          state.wallet = parsed.wallet || 0;
-          state.savingsGoal = parsed.savingsGoal || 50000;
-          state.transactions = Array.isArray(parsed.transactions) ? parsed.transactions : [];
-        }
+        const s = localStorage.getItem(KEY);
+        if (s) db = { ...db, ...JSON.parse(s) };
+        const t = localStorage.getItem(TKEY);
+        if (t) { const c = JSON.parse(t); setTheme(c.p, c.d, c.l, true); }
       } catch (e) {}
       render();
     }
 
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function save() {
+      localStorage.setItem(KEY, JSON.stringify(db));
       render();
     }
 
-    function formatINR(num) {
-      if (hideBalances) return "••••••";
-      const val = Number(num) || 0;
-      return "₹" + val.toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    function inr(n) {
+      return hide ? "••••" : "₹" + (Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
     }
 
-    function togglePrivacy() {
-      hideBalances = !hideBalances;
-      document.getElementById("eyeBtn").textContent = hideBalances ? "🙈" : "👁️";
+    function toast(m) {
+      const el = document.getElementById("toast");
+      el.textContent = m; el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function toggleHide() {
+      hide = !hide;
+      document.getElementById("eyeBtn").textContent = hide ? "🙈" : "👁️";
       render();
-      if (document.getElementById("analyseView").classList.contains("active")) {
-        renderAnalyse();
-      }
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(function() { t.classList.remove("show"); }, 2200);
+      if (document.getElementById("analyseView").classList.contains("active")) renderAnalyse();
     }
 
     function toggleMenu(e) {
-      if (e) e.stopPropagation();
-      document.getElementById("menuDropdown").classList.toggle("show");
+      e.stopPropagation();
+      document.getElementById("menuBox").classList.toggle("show");
     }
+    document.addEventListener("click", () => document.getElementById("menuBox").classList.remove("show"));
 
-    function closeMenu() {
-      document.getElementById("menuDropdown").classList.remove("show");
-    }
-
-    document.addEventListener("click", function(e) {
-      if (!e.target.closest(".top-actions")) closeMenu();
-    });
-
-    function switchView(viewName) {
-      closeMenu();
-      const views = ["homeView", "analyseView", "historyView"];
-      const docks = ["dockHomeBtn", "dockAnalyseBtn", "dockHistoryBtn"];
-      for (let i = 0; i < views.length; i++) {
-        document.getElementById(views[i]).classList.remove("active");
-        document.getElementById(docks[i]).classList.remove("active");
-      }
-
-      if (viewName === "analyse") {
-        document.getElementById("analyseView").classList.add("active");
-        document.getElementById("dockAnalyseBtn").classList.add("active");
-        document.getElementById("pageMainTitle").textContent = "Glass Analytics";
-        renderAnalyse();
-      } else if (viewName === "history") {
-        document.getElementById("historyView").classList.add("active");
-        document.getElementById("dockHistoryBtn").classList.add("active");
-        document.getElementById("pageMainTitle").textContent = "Transaction History";
-        renderHistory();
-      } else {
-        document.getElementById("homeView").classList.add("active");
-        document.getElementById("dockHomeBtn").classList.add("active");
-        document.getElementById("pageMainTitle").textContent = "My Wealth";
-        render();
-      }
+    function go(page) {
+      ["home", "analyse", "history"].forEach(p => {
+        document.getElementById(p + "View").classList.toggle("active", p === page);
+        document.getElementById("d_" + p).classList.toggle("active", p === page);
+      });
+      document.getElementById("pageTitle").textContent = page === "analyse" ? "Glass Analytics" : page === "history" ? "History" : "My Wealth";
+      if (page === "analyse") renderAnalyse();
+      if (page === "history") renderHistory();
       window.scrollTo(0, 0);
     }
 
-    function renderAnalyse() {
-      let totalIn = 0;
-      let totalOut = 0;
-      const catTotals = {};
-
-      for (let i = 0; i < state.transactions.length; i++) {
-        const tx = state.transactions[i];
-        if (tx.type === "income") {
-          totalIn += tx.amount;
-        } else if (tx.type === "expense") {
-          totalOut += tx.amount;
-          const label = tx.category || tx.note.split(" ")[0] || "🎁 Other";
-          catTotals[label] = (catTotals[label] || 0) + tx.amount;
-        }
-      }
-
-      const net = totalIn - totalOut;
-      const rate = totalIn > 0 ? Math.max(0, Math.round((net / totalIn) * 100)) : 0;
-
-      document.getElementById("anTotalIn").textContent = formatINR(totalIn);
-      document.getElementById("anTotalOut").textContent = formatINR(totalOut);
-      document.getElementById("anSaveRateBadge").textContent = rate + "% Saved";
-
-      renderArcGauge();
-      renderTrendGraph();
-
-      const catListEl = document.getElementById("categoryStatsList");
-      const entries = Object.entries(catTotals).sort(function(a, b) { return b[1] - a[1]; });
-
-      if (entries.length === 0) {
-        catListEl.innerHTML = '<div style="color:var(--muted);font-size:12.5px;text-align:center;padding:14px 0;">No expense records yet.</div>';
-        return;
-      }
-
-      catListEl.innerHTML = entries.map(function(pair) {
-        const cat = pair[0];
-        const amt = pair[1];
-        const pct = totalOut > 0 ? Math.round((amt / totalOut) * 100) : 0;
-        return '<div style="margin-bottom:10px;">' +
-          '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px;">' +
-            '<span>' + escapeHtml(cat) + '</span>' +
-            '<strong>' + formatINR(amt) + ' (' + pct + '%)</strong>' +
-          '</div>' +
-          '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-        '</div>';
-      }).join("");
+    function setTheme(p, d, l, silent) {
+      theme = { p, d, l };
+      const r = document.documentElement.style;
+      r.setProperty("--primary", p); r.setProperty("--dark", d); r.setProperty("--light", l);
+      localStorage.setItem(TKEY, JSON.stringify(theme));
+      if (document.getElementById("analyseView").classList.contains("active")) renderAnalyse();
+      if (!silent) toast("🎨 Theme changed!");
     }
 
-    function selectCat(el, catName) {
-      selectedCat = catName;
-      const chips = document.querySelectorAll(".cat-chip");
-      for (let i = 0; i < chips.length; i++) chips[i].classList.remove("selected");
-      el.classList.add("selected");
-      const noteEl = document.getElementById("txNote");
-      if (!noteEl.value.trim()) {
-        noteEl.value = catName.split(" ").slice(1).join(" ");
-      }
-    }
+    function openModal(id) { document.getElementById(id).classList.add("show"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
 
-    function openTxModal(type) {
-      activeTxType = type;
-      document.getElementById("txAmount").value = "";
+    function openTx(type) {
+      txMode = type;
+      document.getElementById("txAmt").value = "";
       document.getElementById("txNote").value = "";
-
-      const titleEl = document.getElementById("txModalTitle");
-      const sourceGroup = document.getElementById("sourceGroup");
-      const transferGroup = document.getElementById("transferGroup");
-      const catWrapper = document.getElementById("catWrapper");
-      const noteInput = document.getElementById("txNote");
-
-      if (type === "income") {
-        titleEl.textContent = "💰 Add Income";
-        sourceGroup.style.display = "block";
-        transferGroup.style.display = "none";
-        catWrapper.style.display = "none";
-        noteInput.placeholder = "e.g., Salary, Bonus...";
-      } else if (type === "expense") {
-        titleEl.textContent = "💸 Add Expense";
-        sourceGroup.style.display = "block";
-        transferGroup.style.display = "none";
-        catWrapper.style.display = "block";
-        noteInput.placeholder = "e.g., Fuel, Food, Bills...";
-      } else {
-        titleEl.textContent = "⇄ Bank ⇄ Wallet Transfer";
-        sourceGroup.style.display = "none";
-        transferGroup.style.display = "block";
-        catWrapper.style.display = "none";
-        noteInput.placeholder = "e.g., ATM Withdrawal";
-      }
-
-      document.getElementById("txModal").classList.add("show");
-      setTimeout(function() { document.getElementById("txAmount").focus(); }, 100);
+      document.getElementById("txTitle").textContent = type === "income" ? "💰 Add Income" : type === "expense" ? "💸 Add Expense" : "⇄ Transfer";
+      document.getElementById("txAcc").style.display = type === "transfer" ? "none" : "block";
+      document.getElementById("txDir").style.display = type === "transfer" ? "block" : "none";
+      openModal("txModal");
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("show");
-    }
-
-    function submitTx(e) {
+    function addTx(e) {
       e.preventDefault();
-      const amount = parseFloat(document.getElementById("txAmount").value);
-      if (isNaN(amount) || amount <= 0) return;
+      const amt = parseFloat(document.getElementById("txAmt").value);
+      if (!amt || amt <= 0) return;
+      const note = document.getElementById("txNote").value.trim();
+      let wt = document.getElementById("txAcc").value;
 
-      const rawNote = document.getElementById("txNote").value.trim() || "Transaction";
-      const note = activeTxType === "expense" ? (selectedCat.split(" ")[0] + " " + rawNote) : rawNote;
-
-      const now = new Date();
-      const dateStr = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) +
-        " • " + now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
-
-      let walletType = document.getElementById("txSource").value;
-
-      if (activeTxType === "income") {
-        if (walletType === "account") state.account += amount;
-        else state.wallet += amount;
-      } else if (activeTxType === "expense") {
-        if (walletType === "account") state.account -= amount;
-        else state.wallet -= amount;
-      } else if (activeTxType === "transfer") {
-        walletType = document.getElementById("txTransferDir").value;
-        if (walletType === "acc_to_wal") {
-          state.account -= amount;
-          state.wallet += amount;
-        } else {
-          state.wallet -= amount;
-          state.account += amount;
-        }
+      if (txMode === "income") wt === "account" ? db.account += amt : db.wallet += amt;
+      else if (txMode === "expense") wt === "account" ? db.account -= amt : db.wallet -= amt;
+      else {
+        wt = document.getElementById("txDir").value;
+        if (wt === "a2w") { db.account -= amt; db.wallet += amt; }
+        else { db.wallet -= amt; db.account += amt; }
       }
 
-      state.transactions.unshift({
-        id: Date.now().toString(),
-        type: activeTxType,
-        category: activeTxType === "expense" ? selectedCat : "",
-        walletType: walletType,
-        amount: amount,
-        note: note,
-        dateStr: dateStr,
-        isoMonth: now.toISOString().slice(0, 7)
+      const d = new Date();
+      db.transactions.unshift({
+        id: Date.now().toString(), type: txMode, walletType: wt, amount: amt, note,
+        dateStr: d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" })
       });
-
-      saveData();
-      closeModal("txModal");
-      showToast("Transaction saved!");
+      save(); closeModal("txModal"); toast("Saved!");
     }
 
-    function deleteTx(id) {
-      let idx = -1;
-      for (let i = 0; i < state.transactions.length; i++) {
-        if (state.transactions[i].id === id) { idx = i; break; }
+    function delTx(id) {
+      const i = db.transactions.findIndex(x => x.id === id);
+      if (i === -1 || !confirm("Delete this entry?")) return;
+      const t = db.transactions[i];
+      if (t.type === "income") t.walletType === "account" ? db.account -= t.amount : db.wallet -= t.amount;
+      else if (t.type === "expense") t.walletType === "account" ? db.account += t.amount : db.wallet += t.amount;
+      else {
+        if (t.walletType === "a2w" || t.walletType === "acc_to_wal") { db.account += t.amount; db.wallet -= t.amount; }
+        else { db.wallet += t.amount; db.account -= t.amount; }
       }
-      if (idx === -1) return;
-      if (!confirm("Delete this transaction?")) return;
-
-      const tx = state.transactions[idx];
-      if (tx.type === "income") {
-        if (tx.walletType === "account") state.account -= tx.amount;
-        else state.wallet -= tx.amount;
-      } else if (tx.type === "expense") {
-        if (tx.walletType === "account") state.account += tx.amount;
-        else state.wallet += tx.amount;
-      } else if (tx.type === "transfer") {
-        if (tx.walletType === "acc_to_wal") {
-          state.account += tx.amount;
-          state.wallet -= tx.amount;
-        } else {
-          state.wallet += tx.amount;
-          state.account -= tx.amount;
-        }
-      }
-
-      state.transactions.splice(idx, 1);
-      saveData();
-      showToast("Deleted");
+      db.transactions.splice(i, 1); save(); toast("Deleted");
     }
 
-    function setFilter(filter, btn) {
-      currentFilter = filter;
-      const tabs = document.querySelectorAll(".pill-tab");
-      for (let i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+    function txHtml(t) {
+      const cls = t.type === "income" ? "tx-in" : t.type === "expense" ? "tx-out" : "tx-tr";
+      const sgn = t.type === "income" ? "+" : t.type === "expense" ? "-" : "⇄ ";
+      const loc = t.walletType === "account" ? "Bank" : t.walletType === "wallet" ? "Wallet" : "Transfer";
+      return `<div class="tx"><div><strong>${t.note}</strong><div style="font-size:11px;color:var(--muted);">${loc} • ${t.dateStr || ""}</div></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span class="${cls}">${hide ? "•••" : sgn + inr(t.amount)}</span>
+        <button onclick="delTx('${t.id}')" style="border:none;background:none;cursor:pointer;">🗑️</button></div></div>`;
+    }
+
+    function setFilter(f, btn) {
+      filter = f;
+      document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderHistory();
     }
 
-    function buildTxCardHtml(tx) {
-      let icon = "💰";
-      let sign = "+";
-      let placeLabel = tx.walletType === "account" ? "Bank" : "Wallet";
-
-      if (tx.type === "expense") {
-        icon = "💸";
-        sign = "-";
-      } else if (tx.type === "transfer") {
-        icon = "⇄";
-        sign = "";
-        placeLabel = tx.walletType === "acc_to_wal" ? "Bank ➔ Wallet" : "Wallet ➔ Bank";
-      }
-
-      const amtDisplay = hideBalances ? "••••" : (sign + formatINR(tx.amount));
-
-      return '<div class="tx-card">' +
-        '<div class="tx-left">' +
-          '<div class="tx-ico">' + icon + '</div>' +
-          '<div class="tx-details">' +
-            '<div class="tx-name">' + escapeHtml(tx.note) + '</div>' +
-            '<div class="tx-sub">' + placeLabel + ' • ' + tx.dateStr + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="tx-right">' +
-          '<div class="tx-price ' + tx.type + '">' + amtDisplay + '</div>' +
-          '<button type="button" class="trash-btn" onclick="deleteTx(\'' + tx.id + '\')">🗑️</button>' +
-        '</div>' +
-      '</div>';
-    }
-
     function renderHistory() {
-      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
-      const listEl = document.getElementById("txList");
-
-      const filtered = state.transactions.filter(function(tx) {
-        const matchTab =
-          currentFilter === "all" ||
-          (currentFilter === "account" && (tx.walletType === "account" || tx.type === "transfer")) ||
-          (currentFilter === "wallet" && (tx.walletType === "wallet" || tx.type === "transfer"));
-        const matchSearch = !q || tx.note.toLowerCase().includes(q);
-        return matchTab && matchSearch;
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = '<div class="empty">No transactions found.<br>Tap ＋ Income or － Expense on Home to add.</div>';
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(buildTxCardHtml).join("");
+      const q = (document.getElementById("searchBox").value || "").toLowerCase();
+      const list = db.transactions.filter(t =>
+        (filter === "all" || t.walletType === filter) && t.note.toLowerCase().includes(q)
+      );
+      document.getElementById("fullList").innerHTML = list.length ? list.map(txHtml).join("") : `<div class="white-box" style="text-align:center;color:var(--muted);font-size:12px;">No transactions found</div>`;
     }
 
     function render() {
-      const total = state.account + state.wallet;
-      document.getElementById("totalBalance").textContent = formatINR(total);
-      document.getElementById("accountBalance").textContent = formatINR(state.account);
-      document.getElementById("walletBalance").textContent = formatINR(state.wallet);
+      const tot = db.account + db.wallet;
+      document.getElementById("totBal").textContent = inr(tot);
+      document.getElementById("accBal").textContent = inr(db.account);
+      document.getElementById("walBal").textContent = inr(db.wallet);
+      document.getElementById("accPct").textContent = tot > 0 ? Math.round((db.account / tot) * 100) + "%" : "0%";
+      document.getElementById("walPct").textContent = tot > 0 ? Math.max(0, 100 - Math.round((db.account / tot) * 100)) + "%" : "0%";
 
-      const bankPct = total > 0 ? Math.max(0, Math.round((state.account / total) * 100)) : 0;
-      const walPct = total > 0 ? Math.max(0, 100 - bankPct) : 0;
-      document.getElementById("bankSharePct").textContent = bankPct + "%";
-      document.getElementById("walletSharePct").textContent = walPct + "%";
+      const g = db.savingsGoal || 50000;
+      const gp = Math.min(100, Math.max(0, Math.round((tot / g) * 100)));
+      document.getElementById("goalSub").textContent = "Goal: " + inr(g);
+      document.getElementById("goalTxt").textContent = `${inr(tot)} / ${inr(g)} (${gp}%)`;
+      document.getElementById("goalFill").style.width = gp + "%";
 
-      const goal = state.savingsGoal || 50000;
-      const pct = Math.max(0, Math.min(100, Math.round((total / goal) * 100)));
-      document.getElementById("goalSubLabel").textContent = "Goal: " + formatINR(goal);
-      document.getElementById("goalText").textContent = formatINR(total) + " / " + formatINR(goal);
-      document.getElementById("goalPctText").textContent = pct + "%";
-      document.getElementById("goalBar").style.width = pct + "%";
-
-      const homeRecentEl = document.getElementById("homeRecentList");
-      const recentThree = state.transactions.slice(0, 3);
-      if (recentThree.length === 0) {
-        homeRecentEl.innerHTML = '<div class="empty">No transactions yet.<br>Tap ＋ Income or － Expense above to start.</div>';
-      } else {
-        homeRecentEl.innerHTML = recentThree.map(buildTxCardHtml).join("");
-      }
-
+      const rec = db.transactions.slice(0, 3);
+      document.getElementById("recentList").innerHTML = rec.length ? rec.map(txHtml).join("") : `<div class="white-box" style="text-align:center;color:var(--muted);font-size:12px;">Tap + Income or - Expense above</div>`;
       renderHistory();
     }
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, function(m) {
-        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
-      });
+    function setMetric(m) {
+      metric = m;
+      ["income", "expense", "net", "rate"].forEach(x => document.getElementById("t_" + x).classList.toggle("active", x === m));
+      renderAnalyse();
     }
 
-    function openEditBalanceModal() {
-      closeMenu();
-      document.getElementById("editAccInput").value = state.account;
-      document.getElementById("editWalInput").value = state.wallet;
-      document.getElementById("balanceModal").classList.add("show");
-    }
+    function renderAnalyse() {
+      let tIn = 0, tOut = 0;
+      const itemMap = {};
 
-    function saveDirectBalance() {
-      state.account = parseFloat(document.getElementById("editAccInput").value) || 0;
-      state.wallet = parseFloat(document.getElementById("editWalInput").value) || 0;
-      saveData();
-      closeModal("balanceModal");
-      showToast("Balance updated!");
-    }
-
-    function openGoalModal() {
-      closeMenu();
-      document.getElementById("goalInput").value = state.savingsGoal;
-      document.getElementById("goalModal").classList.add("show");
-    }
-
-    function saveGoal() {
-      const g = parseFloat(document.getElementById("goalInput").value);
-      if (g > 0) {
-        state.savingsGoal = g;
-        saveData();
-        closeModal("goalModal");
-        showToast("Savings goal updated!");
-      }
-    }
-
-    function quickSaveBackup() {
-      closeMenu();
-      const dataStr = JSON.stringify(state);
-      const textArea = document.getElementById("restoreTextArea");
-      textArea.value = dataStr;
-      document.getElementById("restoreModal").classList.add("show");
-      textArea.focus();
-      textArea.select();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(dataStr).then(function() {
-          showToast("📋 Backup code copied!");
-        }).catch(function() { showToast("📋 Copy code from box"); });
-      }
-    }
-
-    function openRestoreModal() {
-      closeMenu();
-      document.getElementById("restoreTextArea").value = "";
-      document.getElementById("restoreModal").classList.add("show");
-    }
-
-    function copyBackupText() {
-      const dataStr = JSON.stringify(state);
-      const textArea = document.getElementById("restoreTextArea");
-      textArea.value = dataStr;
-      textArea.focus();
-      textArea.select();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(dataStr).then(function() { showToast("📋 Copied!"); });
-      }
-    }
-
-    function restoreFromFile(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (typeof parsed.account === "number" && Array.isArray(parsed.transactions)) {
-            state = parsed;
-            saveData();
-            closeModal("restoreModal");
-            showToast("♻️ Data restored!");
-          }
-        } catch (err) {}
-      };
-      reader.readAsText(file);
-    }
-
-    function restoreFromText() {
-      try {
-        const parsed = JSON.parse(document.getElementById("restoreTextArea").value.trim());
-        if (typeof parsed.account === "number" && Array.isArray(parsed.transactions)) {
-          state = parsed;
-          saveData();
-          closeModal("restoreModal");
-          showToast("♻️ Data restored!");
+      db.transactions.forEach(t => {
+        if (t.type === "income") {
+          tIn += t.amount;
+        } else if (t.type === "expense") {
+          tOut += t.amount;
+          // Clean up generic 'Other' prefix if present so exact item name shows clearly
+          let label = (t.note || "Item").replace(/^🎁\s*Other\s*/i, "").trim();
+          if (!label) label = t.note || "Other";
+          if (!itemMap[label]) itemMap[label] = { total: 0, count: 0 };
+          itemMap[label].total += t.amount;
+          itemMap[label].count += 1;
         }
-      } catch (err) {
-        alert("Invalid JSON backup code.");
+      });
+
+      const net = Math.max(0, tIn - tOut);
+      const rate = tIn > 0 ? Math.max(0, Math.round((net / tIn) * 100)) : 0;
+
+      document.getElementById("sumIn").textContent = inr(tIn);
+      document.getElementById("sumOut").textContent = inr(tOut);
+
+      // Render detailed list of exact expense items
+      const sortedItems = Object.entries(itemMap).sort((a, b) => b[1].total - a[1].total);
+      document.getElementById("itemCountBadge").textContent = sortedItems.length + (sortedItems.length === 1 ? " item" : " items");
+      const listEl = document.getElementById("expenseItemsList");
+
+      if (sortedItems.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px 0;">No expense items recorded yet.</div>`;
+      } else {
+        listEl.innerHTML = sortedItems.map(([name, info]) => {
+          const pct = tOut > 0 ? Math.round((info.total / tOut) * 100) : 0;
+          const times = info.count > 1 ? ` (${info.count}x)` : "";
+          return `
+            <div class="item-row">
+              <div class="item-top">
+                <span class="item-name">${name}<span class="item-sub">${times}</span></span>
+                <strong>${inr(info.total)} <span class="item-sub">(${pct}%)</span></strong>
+              </div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join("");
       }
+
+      let title = "Total Income", val = inr(tIn), pct = tIn > 0 ? Math.min(100, Math.round((tIn / Math.max(db.savingsGoal, tIn)) * 100)) : 0;
+      if (metric === "expense") { title = "Total Expense"; val = inr(tOut); pct = tIn > 0 ? Math.min(100, Math.round((tOut / tIn) * 100)) : 50; }
+      if (metric === "net") { title = "Net Savings"; val = inr(net); pct = Math.min(100, Math.round((net / (db.savingsGoal || 50000)) * 100)); }
+      if (metric === "rate") { title = "Savings Rate"; val = rate + "%"; pct = rate; }
+
+      document.getElementById("dialTitle").textContent = title;
+      document.getElementById("dialBadge").textContent = pct + "%";
+
+      // Semi-Circular Glass Arc Dial
+      const arcLen = Math.PI * 85, offset = arcLen - (pct / 100) * arcLen;
+      document.getElementById("arcBox").innerHTML = `
+        <svg viewBox="0 0 260 130" width="100%" height="130">
+          <path d="M 45 115 A 85 85 0 0 1 215 115" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M 45 115 A 85 85 0 0 1 215 115" fill="none" stroke="${theme.p}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${arcLen}" stroke-dashoffset="${offset}"/>
+          <text x="130" y="95" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${val}</text>
+          <text x="130" y="112" text-anchor="middle" font-size="11" fill="#64748b">${title}</text>
+        </svg>`;
+
+      // Glass Wave Graph
+      const pts = db.transactions.filter(t => metric === "expense" ? t.type === "expense" : t.type === "income").slice(0, 6).reverse();
+      document.getElementById("gReadout").textContent = pts.length ? inr(pts[pts.length - 1].amount) : val;
+      if (pts.length < 2) {
+        document.getElementById("graphBox").innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:12px;">Add 2+ entries to view wave graph</div>`;
+        return;
+      }
+      const max = Math.max(...pts.map(p => p.amount), 1);
+      const coords = pts.map((p, i) => ({ x: 20 + (i / (pts.length - 1)) * 240, y: 95 - (p.amount / max) * 75, v: p.amount }));
+      const line = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x} ${c.y}`).join(" ");
+      const dots = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="5" fill="#fff" stroke="${theme.d}" stroke-width="2.5" onclick="document.getElementById('gReadout').textContent='${inr(c.v)}'"/>`).join("");
+      document.getElementById("graphBox").innerHTML = `
+        <svg viewBox="0 0 280 110" width="100%" height="110">
+          <path d="${line} L 260 100 L 20 100 Z" fill="${theme.p}" fill-opacity="0.2"/>
+          <path d="${line}" fill="none" stroke="${theme.p}" stroke-width="3" stroke-linecap="round"/>
+          ${dots}
+        </svg>`;
     }
 
-    function resetAllData() {
-      closeMenu();
-      if (confirm("Delete all records?")) {
-        state = { account: 0, wallet: 0, savingsGoal: 50000, transactions: [] };
-        saveData();
-        showToast("Cleared");
-      }
-    }
+    function openEditBal() { document.getElementById("inAcc").value = db.account; document.getElementById("inWal").value = db.wallet; openModal("balModal"); }
+    function saveBal() { db.account = parseFloat(document.getElementById("inAcc").value) || 0; db.wallet = parseFloat(document.getElementById("inWal").value) || 0; save(); closeModal("balModal"); toast("Updated!"); }
+    function openGoal() { document.getElementById("inGoal").value = db.savingsGoal; openModal("goalModal"); }
+    function saveGoal() { const g = parseFloat(document.getElementById("inGoal").value); if (g > 0) { db.savingsGoal = g; save(); closeModal("goalModal"); toast("Goal saved!"); } }
+    function saveBackup() { const s = JSON.stringify(db); document.getElementById("bkArea").value = s; openModal("restoreModal"); if (navigator.clipboard) navigator.clipboard.writeText(s); toast("📋 Backup code ready!"); }
+    function doRestore() { try { const p = JSON.parse(document.getElementById("bkArea").value); if (Array.isArray(p.transactions)) { db = p; save(); closeModal("restoreModal"); toast("♻️ Restored!"); } } catch { alert("Invalid code"); } }
+    function resetAll() { if (confirm("Clear all data?")) { db = { account: 0, wallet: 0, savingsGoal: 50000, transactions: [] }; save(); toast("Cleared"); } }
 
-    loadData();
+    init();
   </script>
 </body>
-</html>
+      </html>
   
-         
