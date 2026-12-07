@@ -3,133 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orange Dark Theme Calculator</title>
+    <title>Diamond Code Calculator</title>
     <style>
         :root {
-            /* ഫോട്ടോയിലെ നിറങ്ങൾ അടിസ്ഥാനമാക്കി */
-            --app-bg: #121417; /* ഇരുണ്ട പശ്ചാത്തലം */
-            --card-dark: #22262e; 
-            --orange-main: #ff6b00;
-            --orange-gradient: linear-gradient(135deg, #ff8c00, #ff5100);
-            --text-white: #ffffff;
-            --text-gray: #9ca3af;
-            --card-white: #f3f4f6;
-            --text-dark: #1f2937;
+            --theme-main: #22c55e;
+            --theme-light: #4ade80;
+            --theme-rgba-strong: rgba(34, 197, 94, 0.78);
+            --theme-rgba-light: rgba(74, 222, 128, 0.72);
+            --theme-rgba-soft: rgba(34, 197, 94, 0.14);
+            --theme-shadow: rgba(34, 197, 94, 0.18);
+            --text-dark: rgba(31, 41, 55, 0.88);
+            --text-gray: rgba(107, 114, 128, 0.85);
         }
 
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--app-bg);
+            background: radial-gradient(circle at 15% 20%, var(--theme-rgba-soft) 0%, transparent 45%),
+                        radial-gradient(circle at 85% 80%, var(--theme-rgba-soft) 0%, transparent 45%),
+                        linear-gradient(135deg, #f8fafc 0%, #eef2f6 100%);
             margin: 0;
-            padding: 20px;
+            padding: 14px;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            color: var(--text-white);
+            color: var(--text-dark);
         }
 
         .container {
-            background-color: var(--card-dark);
-            padding: 40px 30px;
-            border-radius: 30px; /* ഫോട്ടോയിലേത് പോലെ നല്ല ഉരുണ്ട ഡിസൈൻ */
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            padding: 30px 20px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.75);
             width: 100%;
-            max-width: 400px;
+            max-width: 460px;
+            box-sizing: border-box;
         }
 
-        h2 {
-            text-align: center;
-            margin-top: 0;
-            margin-bottom: 30px;
-            font-size: 24px;
-            color: var(--text-white);
+        /* Header & 3-Dot Menu */
+        .header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            margin-bottom: 26px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 23px;
+            color: var(--text-dark);
             letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .menu-btn {
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.55);
+            color: var(--text-dark);
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            transition: all 0.2s ease;
+        }
+
+        .menu-btn:active {
+            transform: translateY(-50%) scale(0.92);
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            top: 48px;
+            right: 0;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 18px;
+            padding: 14px;
+            width: 190px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            display: none;
+            z-index: 100;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .menu-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-gray);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+
+        .color-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .color-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            margin: 0 auto;
+            opacity: 0.85;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .color-dot:active {
+            transform: scale(0.9);
+        }
+
+        .color-dot.active {
+            opacity: 1;
+            outline: 2px solid var(--text-dark);
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .input-group label {
             display: block;
-            margin-bottom: 10px;
-            font-weight: 500;
-            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 13.5px;
             color: var(--text-gray);
         }
 
         .input-group input {
             width: 100%;
-            padding: 15px 18px;
-            border: 2px solid transparent;
+            padding: 14px 18px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
             border-radius: 16px;
-            background-color: #171a1f;
+            background-color: rgba(255, 255, 255, 0.55);
             font-size: 16px;
-            color: var(--text-white);
+            color: var(--text-dark);
             box-sizing: border-box;
             outline: none;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
 
         .input-group input::placeholder {
-            color: #4b5563;
+            color: rgba(156, 163, 175, 0.85);
         }
 
         .input-group input:focus {
-            border-color: var(--orange-main);
-            background-color: #1a1d24;
-            box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
+            border-color: var(--theme-rgba-light);
+            background-color: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 0 14px var(--theme-shadow);
         }
 
-        button {
+        .calc-btn {
             width: 100%;
-            padding: 16px;
-            background: var(--orange-gradient);
-            color: white;
-            border: none;
+            padding: 15px;
+            background: linear-gradient(135deg, var(--theme-rgba-light), var(--theme-rgba-strong));
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
             border-radius: 18px;
-            font-size: 18px;
-            font-weight: bold;
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
             cursor: pointer;
-            margin-top: 20px;
-            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
-            transition: all 0.3s ease;
+            margin-top: 16px;
+            box-shadow: 0 8px 20px var(--theme-shadow);
+            transition: all 0.25s ease;
         }
 
-        button:active {
+        .calc-btn:active {
             transform: scale(0.97);
-            box-shadow: 0 5px 10px rgba(255, 107, 0, 0.4);
         }
 
-        /* ഫോട്ടോയിലെ വെളുത്ത കാർഡിന്റെ ഡിസൈൻ */
+        /* Results Box - Soft Translucent */
         .result-box {
-            margin-top: 35px;
-            padding: 25px;
+            margin-top: 28px;
+            padding: 22px 18px;
+            width: 100%;
+            box-sizing: border-box;
             border-radius: 24px;
-            background-color: var(--card-white);
+            background-color: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             color: var(--text-dark);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
             display: none;
         }
 
         .result-box h3 {
             margin-top: 0;
             text-align: center;
-            color: var(--orange-main);
-            font-size: 18px;
-            margin-bottom: 20px;
+            color: var(--theme-rgba-strong);
+            font-size: 17px;
+            margin-bottom: 18px;
             font-weight: 800;
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .result-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            gap: 12px;
+            margin-bottom: 14px;
             padding-bottom: 12px;
-            border-bottom: 1px dashed #d1d5db;
+            border-bottom: 1px dashed rgba(148, 163, 184, 0.35);
         }
 
         .result-row:last-child {
@@ -141,50 +244,81 @@
         .result-row span.label {
             font-size: 14px;
             font-weight: 600;
-            color: #4b5563;
+            color: rgba(75, 85, 99, 0.88);
             line-height: 1.4;
         }
 
         .result-row span.value {
             font-size: 16px;
-            font-weight: bold;
+            font-weight: 700;
             color: var(--text-dark);
-            background-color: #e5e7eb;
-            padding: 8px 14px;
-            border-radius: 10px;
+            background-color: rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            padding: 8px 16px;
+            min-width: 115px;
+            text-align: center;
+            box-sizing: border-box;
+            border-radius: 12px;
         }
 
-        /* ഫോട്ടോയിലെ ഓറഞ്ച് കാർഡുകളുടെ ഡിസൈൻ റിസൾട്ടുകൾക്ക് */
-        .highlight-row {
-            background: var(--orange-gradient);
-            padding: 15px;
+        /* Cash Amount & Exchange - ഒരേ അളവിലും കുറഞ്ഞ ഒപ്പാസിറ്റിയിലും */
+        .result-row.highlight-row {
+            background: linear-gradient(135deg, var(--theme-rgba-light), var(--theme-rgba-strong));
+            padding: 16px 18px;
+            min-height: 70px;
+            box-sizing: border-box;
             border-radius: 16px;
-            border-bottom: none;
-            margin-top: 15px;
-            box-shadow: 0 8px 15px rgba(255, 107, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            margin-top: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 18px var(--theme-shadow);
         }
 
-        .highlight-row span.label {
-            color: rgba(255, 255, 255, 0.9) !important;
-            font-weight: 500;
+        .result-row.highlight-row:last-child {
+            padding: 16px 18px;
+            margin-bottom: 0;
         }
 
-        .highlight-row span.label small {
-            color: rgba(255, 255, 255, 0.7);
+        .result-row.highlight-row span.label {
+            color: rgba(255, 255, 255, 0.95) !important;
+            font-weight: 600;
         }
 
-        .highlight-row span.value {
-            color: var(--orange-main) !important;
-            background-color: #ffffff !important;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        .result-row.highlight-row span.label small {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .result-row.highlight-row span.value {
+            color: var(--theme-main) !important;
+            background-color: rgba(255, 255, 255, 0.88) !important;
+            border: none;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
             font-size: 18px;
+            min-width: 125px;
+            text-align: center;
+            box-sizing: border-box;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Calculator</h2>
+    <div class="header">
+        <h2>Calculator</h2>
+        <button class="menu-btn" id="menuBtn" onclick="toggleMenu(event)">⋮</button>
+        
+        <div class="dropdown-menu" id="dropdownMenu">
+            <div class="menu-title">Colour</div>
+            <div class="color-options">
+                <div class="color-dot active" data-theme="green" style="background: #22c55e;" onclick="setTheme('green')"></div>
+                <div class="color-dot" data-theme="blue" style="background: #3b82f6;" onclick="setTheme('blue')"></div>
+                <div class="color-dot" data-theme="orange" style="background: #f97316;" onclick="setTheme('orange')"></div>
+                <div class="color-dot" data-theme="purple" style="background: #8b5cf6;" onclick="setTheme('purple')"></div>
+                <div class="color-dot" data-theme="pink" style="background: #ec4899;" onclick="setTheme('pink')"></div>
+                <div class="color-dot" data-theme="teal" style="background: #14b8a6;" onclick="setTheme('teal')"></div>
+            </div>
+        </div>
+    </div>
     
     <div class="input-group">
         <label for="codeName">Code Name</label>
@@ -206,7 +340,7 @@
         <input type="number" step="any" id="whiteGm" placeholder="White Gm">
     </div>
 
-    <button onclick="calculateValues()">Calculate</button>
+    <button class="calc-btn" onclick="calculateValues()">Calculate</button>
 
     <div class="result-box" id="resultBox">
         <h3>Results</h3>
@@ -243,6 +377,50 @@
 </div>
 
 <script>
+    const themes = {
+        green:  { main: '#22c55e', strong: 'rgba(34, 197, 94, 0.78)',  light: 'rgba(74, 222, 128, 0.72)',  soft: 'rgba(34, 197, 94, 0.14)',  shadow: 'rgba(34, 197, 94, 0.18)' },
+        blue:   { main: '#3b82f6', strong: 'rgba(59, 130, 246, 0.78)', light: 'rgba(96, 165, 250, 0.72)',  soft: 'rgba(59, 130, 246, 0.14)', shadow: 'rgba(59, 130, 246, 0.18)' },
+        orange: { main: '#f97316', strong: 'rgba(249, 115, 22, 0.78)', light: 'rgba(251, 146, 60, 0.72)',  soft: 'rgba(249, 115, 22, 0.14)', shadow: 'rgba(249, 115, 22, 0.18)' },
+        purple: { main: '#8b5cf6', strong: 'rgba(139, 92, 246, 0.78)', light: 'rgba(167, 139, 250, 0.72)', soft: 'rgba(139, 92, 246, 0.14)', shadow: 'rgba(139, 92, 246, 0.18)' },
+        pink:   { main: '#ec4899', strong: 'rgba(236, 72, 153, 0.78)', light: 'rgba(244, 114, 182, 0.72)', soft: 'rgba(236, 72, 153, 0.14)', shadow: 'rgba(236, 72, 153, 0.18)' },
+        teal:   { main: '#14b8a6', strong: 'rgba(20, 184, 166, 0.78)', light: 'rgba(45, 212, 191, 0.72)',  soft: 'rgba(20, 184, 166, 0.14)', shadow: 'rgba(20, 184, 166, 0.18)' }
+    };
+
+    function toggleMenu(event) {
+        event.stopPropagation();
+        document.getElementById('dropdownMenu').classList.toggle('show');
+    }
+
+    window.addEventListener('click', function(event) {
+        const menu = document.getElementById('dropdownMenu');
+        const btn = document.getElementById('menuBtn');
+        if (!menu.contains(event.target) && event.target !== btn) {
+            menu.classList.remove('show');
+        }
+    });
+
+    function setTheme(themeName) {
+        const t = themes[themeName] || themes.green;
+        const root = document.documentElement;
+        root.style.setProperty('--theme-main', t.main);
+        root.style.setProperty('--theme-rgba-strong', t.strong);
+        root.style.setProperty('--theme-rgba-light', t.light);
+        root.style.setProperty('--theme-rgba-soft', t.soft);
+        root.style.setProperty('--theme-shadow', t.shadow);
+
+        document.querySelectorAll('.color-dot').forEach(dot => {
+            dot.classList.toggle('active', dot.dataset.theme === themeName);
+        });
+
+        localStorage.setItem('calcThemeColor', themeName);
+        document.getElementById('dropdownMenu').classList.remove('show');
+    }
+
+    const savedTheme = localStorage.getItem('calcThemeColor');
+    if (savedTheme && themes[savedTheme]) {
+        setTheme(savedTheme);
+    }
+
     function decodeCode(str) {
         if (!str) return 0;
         const codeMap = {
@@ -306,5 +484,4 @@
 </script>
 
 </body>
-  </html>
-  
+</html>
