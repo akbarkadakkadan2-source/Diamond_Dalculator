@@ -1,554 +1,310 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Money Saver Pro</title>
-  <style>
-    :root {
-      --bg: #edf2f8;
-      --card: #ffffff;
-      --soft: #e3ecf7;
-      --primary: #2d9cdb;
-      --dark: #166ba8;
-      --light: #6ec4f5;
-      --glow: rgba(45, 156, 219, 0.30);
-      --text: #0f172a;
-      --muted: #64748b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: radial-gradient(circle at top left, #e0ecfa 0%, var(--bg) 60%); color: var(--text); max-width: 480px; margin: 0 auto; padding: 18px 16px 135px; min-height: 100vh; }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orange Dark Theme Calculator</title>
+    <style>
+        :root {
+            /* ഫോട്ടോയിലെ നിറങ്ങൾ അടിസ്ഥാനമാക്കി */
+            --app-bg: #121417; /* ഇരുണ്ട പശ്ചാത്തലം */
+            --card-dark: #22262e; 
+            --orange-main: #ff6b00;
+            --orange-gradient: linear-gradient(135deg, #ff8c00, #ff5100);
+            --text-white: #ffffff;
+            --text-gray: #9ca3af;
+            --card-white: #f3f4f6;
+            --text-dark: #1f2937;
+        }
 
-    /* Header & Translucent 3-Dot Menu */
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; position: relative; z-index: 60; }
-    .top h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.4px; }
-    .top span { font-size: 11px; color: var(--muted); font-weight: 600; display: block; }
-    .btns { display: flex; gap: 8px; }
-    .icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #fff; background: rgba(255,255,255,0.85); font-size: 16px; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.06); }
-    .menu { position: absolute; top: 48px; right: 0; width: 195px; background: rgba(255,255,255,0.86); backdrop-filter: blur(16px); border: 1px solid #fff; border-radius: 18px; padding: 6px; box-shadow: 0 14px 32px rgba(15,23,42,0.16); display: none; flex-direction: column; gap: 2px; }
-    .menu.show { display: flex; }
-    .menu button { background: none; border: none; text-align: left; padding: 9px 12px; font-size: 13px; font-weight: 600; border-radius: 11px; cursor: pointer; color: var(--text); }
-    .menu button:active { background: var(--soft); color: var(--dark); }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--app-bg);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-white);
+        }
 
-    /* Bottom-Right Floating Glass Dock */
-    .dock { position: fixed; right: 14px; bottom: 18px; background: rgba(255,255,255,0.62); backdrop-filter: blur(16px); border: 1.5px solid rgba(255,255,255,0.95); border-radius: 99px; padding: 5px; display: flex; gap: 5px; box-shadow: 0 10px 28px rgba(15,23,42,0.15); z-index: 99; }
-    .dock button { border: none; background: rgba(255,255,255,0.45); color: var(--muted); padding: 10px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
-    .dock button.active { background: linear-gradient(135deg, var(--light), var(--dark)); color: #fff; box-shadow: 0 5px 14px var(--glow); }
+        .container {
+            background-color: var(--card-dark);
+            padding: 40px 30px;
+            border-radius: 30px; /* ഫോട്ടോയിലേത് പോലെ നല്ല ഉരുണ്ട ഡിസൈൻ */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 400px;
+        }
 
-    .view { display: none; }
-    .view.active { display: block; animation: fade 0.2s ease; }
-    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 30px;
+            font-size: 24px;
+            color: var(--text-white);
+            letter-spacing: 1px;
+        }
 
-    /* New Hero Vault Card */
-    .hero-vault { background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 55%, var(--light) 100%); color: #fff; border-radius: 28px; padding: 20px; margin-bottom: 16px; position: relative; overflow: hidden; box-shadow: 0 14px 30px var(--glow); }
-    .hero-vault::after { content: ""; position: absolute; right: -30px; top: -30px; width: 130px; height: 130px; border-radius: 50%; background: rgba(255,255,255,0.14); pointer-events: none; }
-    .vault-lbl { font-size: 12px; opacity: 0.9; font-weight: 600; }
-    .vault-amt { font-size: 32px; font-weight: 900; margin: 4px 0 14px; letter-spacing: -0.5px; }
-    .vault-sub-pill { display: inline-block; background: rgba(255,255,255,0.22); backdrop-filter: blur(6px); padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+        .input-group {
+            margin-bottom: 20px;
+        }
 
-    /* Side-by-Side Modern Account Cards */
-    .acc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-bottom: 16px; }
-    .acc-box { background: rgba(255,255,255,0.88); backdrop-filter: blur(12px); border: 1.5px solid #fff; border-radius: 24px; padding: 15px; box-shadow: 0 8px 20px rgba(15,23,42,0.05); cursor: pointer; }
-    .acc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .acc-ico { width: 34px; height: 34px; border-radius: 12px; background: var(--soft); color: var(--dark); display: grid; place-items: center; font-size: 16px; }
-    .acc-pct { font-size: 11px; font-weight: 800; color: var(--dark); background: var(--soft); padding: 3px 8px; border-radius: 99px; }
-    .acc-box h3 { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 3px; }
-    .acc-box .val { font-size: 18px; font-weight: 800; color: var(--text); }
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-gray);
+        }
 
-    /* Pill Action Buttons */
-    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
-    .act-btn { background: var(--card); border: 1.5px solid var(--primary); color: var(--dark); padding: 12px 6px; border-radius: 20px; font-size: 12.5px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
-    .act-btn:active { background: var(--primary); color: #fff; }
+        .input-group input {
+            width: 100%;
+            padding: 15px 18px;
+            border: 2px solid transparent;
+            border-radius: 16px;
+            background-color: #171a1f;
+            font-size: 16px;
+            color: var(--text-white);
+            box-sizing: border-box;
+            outline: none;
+            transition: all 0.3s ease;
+        }
 
-    .white-box { background: rgba(255,255,255,0.88); backdrop-filter: blur(12px); border: 1.5px solid #fff; border-radius: 24px; padding: 16px; margin-bottom: 14px; box-shadow: 0 8px 20px rgba(15,23,42,0.04); }
-    .bar-bg { height: 8px; background: var(--soft); border-radius: 99px; overflow: hidden; margin-top: 8px; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--light), var(--dark)); border-radius: 99px; transition: width 0.3s; }
+        .input-group input::placeholder {
+            color: #4b5563;
+        }
 
-    /* Glass Analytics Model */
-    .glass-panel { background: linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.45)); backdrop-filter: blur(20px); border: 1.5px solid #fff; border-radius: 26px; padding: 16px; margin-bottom: 12px; box-shadow: 0 12px 28px rgba(0,0,0,0.06); }
-    .badge-pill { background: linear-gradient(135deg, var(--light), var(--dark)); color: #fff; padding: 5px 12px; border-radius: 99px; font-size: 11.5px; font-weight: 800; }
-    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 12px; }
-    .tile { background: rgba(255,255,255,0.75); border: 1.5px solid #fff; border-radius: 18px; padding: 10px 4px; text-align: center; cursor: pointer; font-size: 11px; font-weight: 700; color: var(--muted); }
-    .tile.active { border-color: var(--primary); color: var(--dark); background: #fff; box-shadow: 0 6px 15px var(--glow); }
-    .tile div { font-size: 18px; margin-bottom: 3px; }
-    .item-row { margin-bottom: 11px; }
-    .item-top { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+        .input-group input:focus {
+            border-color: var(--orange-main);
+            background-color: #1a1d24;
+            box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
+        }
 
-    /* History Filters (All, Today, Date) */
-    .filter-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-    .f-btn { background: var(--card); border: 1.5px solid transparent; padding: 9px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; box-shadow: 0 3px 10px rgba(0,0,0,0.03); }
-    .f-btn.active { border-color: var(--primary); color: var(--dark); background: #fff; box-shadow: 0 4px 12px var(--glow); }
-    .date-picker-wrap { display: none; background: var(--card); padding: 10px 14px; border-radius: 18px; margin-bottom: 10px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
-    .date-picker-wrap.show { display: flex; }
-    .date-picker-wrap input { border: 1px solid var(--soft); background: var(--soft); padding: 7px 12px; border-radius: 12px; font-size: 13px; font-weight: 700; color: var(--text); outline: none; }
+        button {
+            width: 100%;
+            padding: 16px;
+            background: var(--orange-gradient);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(255, 107, 0, 0.3);
+            transition: all 0.3s ease;
+        }
 
-    .search { width: 100%; background: var(--card); padding: 11px 15px; border-radius: 99px; border: 1px solid rgba(0,0,0,0.06); margin-bottom: 10px; outline: none; font-size: 13px; }
-    .tx { background: var(--card); border-radius: 18px; padding: 13px 14px; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.03); }
-    .tx-in { color: #10b981; font-weight: 800; }
-    .tx-out { color: #f43f5e; font-weight: 800; }
-    .tx-tr { color: var(--dark); font-weight: 800; }
+        button:active {
+            transform: scale(0.97);
+            box-shadow: 0 5px 10px rgba(255, 107, 0, 0.4);
+        }
 
-    /* Modals */
-    .modal { position: fixed; inset: 0; background: rgba(15,23,42,0.5); backdrop-filter: blur(4px); display: none; align-items: flex-end; justify-content: center; z-index: 200; padding: 12px; }
-    .modal.show { display: flex; }
-    .sheet { background: var(--card); width: 100%; max-width: 460px; border-radius: 26px; padding: 18px; }
-    .sheet input, .sheet select, .sheet textarea { width: 100%; background: var(--soft); border: none; padding: 12px; border-radius: 14px; margin: 6px 0 12px; font-size: 14px; outline: none; }
-    .btn-main { width: 100%; background: linear-gradient(135deg, var(--light), var(--dark)); color: #fff; border: none; padding: 13px; border-radius: 99px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px var(--glow); }
-    .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0; }
-    .swatches button { border: none; padding: 10px; border-radius: 12px; color: #fff; font-weight: 700; cursor: pointer; }
-    .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 9px 18px; border-radius: 99px; font-size: 12px; opacity: 0; transition: 0.2s; pointer-events: none; z-index: 300; }
-    .toast.show { opacity: 1; }
-  </style>
+        /* ഫോട്ടോയിലെ വെളുത്ത കാർഡിന്റെ ഡിസൈൻ */
+        .result-box {
+            margin-top: 35px;
+            padding: 25px;
+            border-radius: 24px;
+            background-color: var(--card-white);
+            color: var(--text-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: none;
+        }
+
+        .result-box h3 {
+            margin-top: 0;
+            text-align: center;
+            color: var(--orange-main);
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed #d1d5db;
+        }
+
+        .result-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .result-row span.label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #4b5563;
+            line-height: 1.4;
+        }
+
+        .result-row span.value {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--text-dark);
+            background-color: #e5e7eb;
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        /* ഫോട്ടോയിലെ ഓറഞ്ച് കാർഡുകളുടെ ഡിസൈൻ റിസൾട്ടുകൾക്ക് */
+        .highlight-row {
+            background: var(--orange-gradient);
+            padding: 15px;
+            border-radius: 16px;
+            border-bottom: none;
+            margin-top: 15px;
+            box-shadow: 0 8px 15px rgba(255, 107, 0, 0.2);
+        }
+
+        .highlight-row span.label {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+        }
+
+        .highlight-row span.label small {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .highlight-row span.value {
+            color: var(--orange-main) !important;
+            background-color: #ffffff !important;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            font-size: 18px;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="top">
-    <div><h1 id="pageTitle">My Wealth</h1><span>Smart Money Saver</span></div>
-    <div class="btns">
-      <button class="icon-btn" onclick="toggleHide()" id="eyeBtn">👁️</button>
-      <button class="icon-btn" onclick="toggleMenu(event)">⋮</button>
-      <div class="menu" id="menuBox">
-        <button onclick="openModal('themeModal')">🎨 Color Theme</button>
-        <button onclick="saveBackup()">💾 Save Backup</button>
-        <button onclick="openModal('restoreModal')">♻️ Restore Data</button>
-        <button onclick="openEditBal()">✏️ Edit Balance</button>
-        <button onclick="openGoal()">🎯 Savings Goal</button>
-        <button onclick="resetAll()" style="color:#f43f5e;">🗑️ Reset All</button>
-      </div>
+<div class="container">
+    <h2>Calculator</h2>
+    
+    <div class="input-group">
+        <label for="codeName">Code Name</label>
+        <input type="text" id="codeName" placeholder="ഉദാ: ONAPUD" autocapitalize="characters" style="text-transform: uppercase;">
     </div>
-  </div>
-
-  <!-- HOME VIEW (Clean: No History List Shown Here) -->
-  <div id="homeView" class="view active">
-    <div class="hero-vault">
-      <div class="vault-lbl">Total Net Balance</div>
-      <div class="vault-amt" id="totBal">₹0</div>
-      <div class="vault-sub-pill" id="goalSub">🎯 Target Goal: ₹50,000</div>
+    
+    <div class="input-group">
+        <label for="oldCode">Old Code</label>
+        <input type="text" id="oldCode" placeholder="ഉദാ: ONA" autocapitalize="characters" style="text-transform: uppercase;">
     </div>
-
-    <div class="acc-grid">
-      <div class="acc-box" onclick="openTx('income')">
-        <div class="acc-top"><div class="acc-ico">🏦</div><span class="acc-pct" id="accPct">0%</span></div>
-        <h3>Bank Account</h3>
-        <div class="val" id="accBal">₹0</div>
-      </div>
-
-      <div class="acc-box" onclick="openTx('expense')">
-        <div class="acc-top"><div class="acc-ico">👛</div><span class="acc-pct" id="walPct">0%</span></div>
-        <h3>Cash Wallet</h3>
-        <div class="val" id="walBal">₹0</div>
-      </div>
+    
+    <div class="input-group">
+        <label for="rate">Rate</label>
+        <input type="number" id="rate" placeholder="Rate നൽകുക">
+    </div>
+    
+    <div class="input-group">
+        <label for="whiteGm">White Gm</label>
+        <input type="number" step="any" id="whiteGm" placeholder="White Gm">
     </div>
 
-    <div class="actions">
-      <button class="act-btn" onclick="openTx('income')">＋ Income</button>
-      <button class="act-btn" onclick="openTx('expense')">－ Expense</button>
-      <button class="act-btn" onclick="openTx('transfer')">⇄ Transfer</button>
+    <button onclick="calculateValues()">Calculate</button>
+
+    <div class="result-box" id="resultBox">
+        <h3>Results</h3>
+        <div class="result-row">
+            <span class="label">Code Value</span>
+            <span class="value" id="resCodeValue">0</span>
+        </div>
+        <div class="result-row">
+            <span class="label">10% Less<br><small>(After 103% deduction)</small></span>
+            <span class="value" id="res10Percent">0</span>
+        </div>
+        <div class="result-row">
+            <span class="label">7% Less<br><small>(After 103% deduction)</small></span>
+            <span class="value" id="res7Percent">0</span>
+        </div>
+        <div class="result-row">
+            <span class="label">Difference</span>
+            <span class="value" id="resDifference">0</span>
+        </div>
+        <div class="result-row">
+            <span class="label">Gm Total<br><small>(Difference × White Gm)</small></span>
+            <span class="value" id="resGmTotal">0</span>
+        </div>
+        
+        <div class="result-row highlight-row">
+            <span class="label">Cash Amount<br><small>(10% Less + Gm Total)</small></span>
+            <span class="value" id="resCashAmount">0</span>
+        </div>
+        <div class="result-row highlight-row">
+            <span class="label">Exchange<br><small>(7% Less + Gm Total)</small></span>
+            <span class="value" id="resExchange">0</span>
+        </div>
     </div>
+</div>
 
-    <div class="white-box">
-      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
-        <span>🎯 Savings Goal Progress</span><span id="goalTxt" style="color:var(--dark);">₹0 / ₹50,000</span>
-      </div>
-      <div class="bar-bg"><div class="bar-fill" id="goalFill" style="width:0%"></div></div>
-    </div>
-
-    <div class="white-box" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      <div style="background:var(--soft);padding:12px;border-radius:16px;">
-        <div style="font-size:11px;color:var(--muted);font-weight:600;">Total Income</div>
-        <strong id="homeIn" style="color:#10b981;font-size:16px;">₹0</strong>
-      </div>
-      <div style="background:var(--soft);padding:12px;border-radius:16px;">
-        <div style="font-size:11px;color:var(--muted);font-weight:600;">Total Expense</div>
-        <strong id="homeOut" style="color:#f43f5e;font-size:16px;">₹0</strong>
-      </div>
-    </div>
-  </div>
-
-  <!-- ANALYSE VIEW -->
-  <div id="analyseView" class="view">
-    <div class="glass-panel" style="text-align:center;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <strong id="dialTitle" style="font-size:15px;">Total Income</strong>
-        <span class="badge-pill" id="dialBadge">0%</span>
-      </div>
-      <div id="arcBox"></div>
-    </div>
-
-    <div class="tiles">
-      <div class="tile active" id="t_income" onclick="setMetric('income')"><div>💰</div>Total In</div>
-      <div class="tile" id="t_expense" onclick="setMetric('expense')"><div>💸</div>Total Out</div>
-      <div class="tile" id="t_net" onclick="setMetric('net')"><div>🏦</div>Net Save</div>
-      <div class="tile" id="t_rate" onclick="setMetric('rate')"><div>📈</div>Rate %</div>
-    </div>
-
-    <div class="glass-panel">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <div><strong style="font-size:14px;">Glass Trend Wave</strong><div style="font-size:11px;color:var(--muted);">Tap points to inspect</div></div>
-        <div class="badge-pill" id="gReadout">₹0</div>
-      </div>
-      <div id="graphBox"></div>
-    </div>
-
-    <div class="white-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-        <strong style="font-size:14px;">🧾 Expense Item Details</strong>
-        <span id="itemCountBadge" style="font-size:11px;color:var(--muted);font-weight:700;">0 items</span>
-      </div>
-      <div id="expenseItemsList"></div>
-    </div>
-  </div>
-
-  <!-- HISTORY VIEW (All, Today, Date) -->
-  <div id="historyView" class="view">
-    <div class="filter-bar">
-      <button class="f-btn active" id="f_all" onclick="setDateMode('all')">All</button>
-      <button class="f-btn" id="f_today" onclick="setDateMode('today')">Today</button>
-      <button class="f-btn" id="f_date" onclick="setDateMode('date')">📅 Date</button>
-    </div>
-
-    <div class="date-picker-wrap" id="datePickerBox">
-      <span style="font-size:12.5px;font-weight:700;color:var(--muted);">Select Date:</span>
-      <input type="date" id="dateInput" onchange="renderHistory()" />
-    </div>
-
-    <input class="search" id="searchBox" oninput="renderHistory()" placeholder="🔍 Search item or note..." />
-    <div id="fullList"></div>
-  </div>
-
-  <!-- Floating Glass Dock -->
-  <div class="dock">
-    <button class="active" id="d_home" onclick="go('home')">🏠 Home</button>
-    <button id="d_analyse" onclick="go('analyse')">📊 Analyse</button>
-    <button id="d_history" onclick="go('history')">📜 History</button>
-  </div>
-    <!-- Modals -->
-  <div class="modal" id="txModal"><div class="sheet">
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px;"><strong id="txTitle">Add</strong><button onclick="closeModal('txModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
-    <form onsubmit="addTx(event)">
-      <input type="number" id="txAmt" step="any" min="1" placeholder="Amount (₹)" required />
-      <select id="txAcc"><option value="account">🏦 Bank Account</option><option value="wallet">👛 Cash Wallet</option></select>
-      <select id="txDir" style="display:none;"><option value="a2w">🏦 Bank ➔ 👛 Wallet</option><option value="w2a">👛 Wallet ➔ 🏦 Bank</option></select>
-      <input type="text" id="txNote" placeholder="Item / Note (e.g. Salary, Petrol, Grocery)" required />
-      <button type="submit" class="btn-main">Save</button>
-    </form>
-  </div></div>
-
-  <div class="modal" id="themeModal"><div class="sheet">
-    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>🎨 Choose Color Theme</strong><button onclick="closeModal('themeModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
-    <div class="swatches">
-      <button style="background:#2d9cdb;" onclick="setTheme('#2d9cdb','#166ba8','#6ec4f5')">Blue</button>
-      <button style="background:#d97706;" onclick="setTheme('#e5a93c','#b47814','#fcd378')">Gold</button>
-      <button style="background:#10b981;" onclick="setTheme('#10b981','#047857','#6ee7b7')">Green</button>
-      <button style="background:#8b5cf6;" onclick="setTheme('#8b5cf6','#5b21b6','#c4b5fd')">Purple</button>
-      <button style="background:#f43f5e;" onclick="setTheme('#f43f5e','#be123c','#fda4af')">Rose</button>
-      <button style="background:#0d9488;" onclick="setTheme('#0d9488','#115e59','#5eead4')">Teal</button>
-    </div>
-    <button class="btn-main" onclick="closeModal('themeModal')">Done</button>
-  </div></div>
-
-  <div class="modal" id="balModal"><div class="sheet">
-    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>Edit Balance</strong><button onclick="closeModal('balModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
-    <label style="font-size:12px;">Bank Account (₹)</label><input type="number" id="inAcc" step="any" />
-    <label style="font-size:12px;">Cash Wallet (₹)</label><input type="number" id="inWal" step="any" />
-    <button class="btn-main" onclick="saveBal()">Update</button>
-  </div></div>
-
-  <div class="modal" id="goalModal"><div class="sheet">
-    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>Savings Goal</strong><button onclick="closeModal('goalModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
-    <input type="number" id="inGoal" min="1" placeholder="Target Amount (₹)" />
-    <button class="btn-main" onclick="saveGoal()">Save Goal</button>
-  </div></div>
-
-  <div class="modal" id="restoreModal"><div class="sheet">
-    <div style="display:flex;justify-content:space-between;margin-bottom:8px;"><strong>♻️ Backup & Restore</strong><button onclick="closeModal('restoreModal')" style="border:none;background:none;font-size:18px;">✕</button></div>
-    <textarea id="bkArea" rows="3" placeholder="Paste or copy backup JSON code..."></textarea>
-    <button class="btn-main" onclick="doRestore()">♻️ Restore Now</button>
-  </div></div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const KEY = "akbar_money_saver_v1";
-    const TKEY = "akbar_money_theme_v1";
-    let db = { account: 0, wallet: 0, savingsGoal: 50000, transactions: [] };
-    let txMode = "income", dateMode = "all", hide = false, metric = "income";
-    let theme = { p: "#2d9cdb", d: "#166ba8", l: "#6ec4f5" };
-
-    function getLocalYMD(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
-      const d = String(dateObj.getDate()).padStart(2, "0");
-      return `${y}-${m}-${d}`;
-    }
-
-    function init() {
-      document.getElementById("dateInput").value = getLocalYMD(new Date());
-      try {
-        const s = localStorage.getItem(KEY);
-        if (s) db = { ...db, ...JSON.parse(s) };
-        const t = localStorage.getItem(TKEY);
-        if (t) { const c = JSON.parse(t); setTheme(c.p, c.d, c.l, true); }
-      } catch (e) {}
-      render();
-    }
-
-    function save() {
-      localStorage.setItem(KEY, JSON.stringify(db));
-      render();
-    }
-
-    function inr(n) {
-      return hide ? "••••" : "₹" + (Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
-    }
-
-    function toast(m) {
-      const el = document.getElementById("toast");
-      el.textContent = m; el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2000);
-    }
-
-    function toggleHide() {
-      hide = !hide;
-      document.getElementById("eyeBtn").textContent = hide ? "🙈" : "👁️";
-      render();
-      if (document.getElementById("analyseView").classList.contains("active")) renderAnalyse();
-    }
-
-    function toggleMenu(e) {
-      e.stopPropagation();
-      document.getElementById("menuBox").classList.toggle("show");
-    }
-    document.addEventListener("click", () => document.getElementById("menuBox").classList.remove("show"));
-
-    function go(page) {
-      ["home", "analyse", "history"].forEach(p => {
-        document.getElementById(p + "View").classList.toggle("active", p === page);
-        document.getElementById("d_" + p).classList.toggle("active", p === page);
-      });
-      document.getElementById("pageTitle").textContent = page === "analyse" ? "Glass Analytics" : page === "history" ? "History" : "My Wealth";
-      if (page === "analyse") renderAnalyse();
-      if (page === "history") renderHistory();
-      window.scrollTo(0, 0);
-    }
-
-    function setTheme(p, d, l, silent) {
-      theme = { p, d, l };
-      const r = document.documentElement.style;
-      r.setProperty("--primary", p); r.setProperty("--dark", d); r.setProperty("--light", l);
-      localStorage.setItem(TKEY, JSON.stringify(theme));
-      if (document.getElementById("analyseView").classList.contains("active")) renderAnalyse();
-      if (!silent) toast("🎨 Theme changed!");
-    }
-
-    function openModal(id) { document.getElementById(id).classList.add("show"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("show"); }
-
-    function openTx(type) {
-      txMode = type;
-      document.getElementById("txAmt").value = "";
-      document.getElementById("txNote").value = "";
-      document.getElementById("txTitle").textContent = type === "income" ? "💰 Add Income" : type === "expense" ? "💸 Add Expense" : "⇄ Transfer";
-      document.getElementById("txAcc").style.display = type === "transfer" ? "none" : "block";
-      document.getElementById("txDir").style.display = type === "transfer" ? "block" : "none";
-      openModal("txModal");
-    }
-
-    function addTx(e) {
-      e.preventDefault();
-      const amt = parseFloat(document.getElementById("txAmt").value);
-      if (!amt || amt <= 0) return;
-      const note = document.getElementById("txNote").value.trim();
-      let wt = document.getElementById("txAcc").value;
-
-      if (txMode === "income") wt === "account" ? db.account += amt : db.wallet += amt;
-      else if (txMode === "expense") wt === "account" ? db.account -= amt : db.wallet -= amt;
-      else {
-        wt = document.getElementById("txDir").value;
-        if (wt === "a2w") { db.account -= amt; db.wallet += amt; }
-        else { db.wallet -= amt; db.account += amt; }
-      }
-
-      const d = new Date();
-      db.transactions.unshift({
-        id: Date.now().toString(),
-        type: txMode,
-        walletType: wt,
-        amount: amt,
-        note,
-        ymd: getLocalYMD(d),
-        dateStr: d.toLocaleDateString("en-IN", { day: "2-digit", month: "short" }) + " • " + d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })
-      });
-      save(); closeModal("txModal"); toast("Saved!");
-    }
-
-    function delTx(id) {
-      const i = db.transactions.findIndex(x => x.id === id);
-      if (i === -1 || !confirm("Delete this entry?")) return;
-      const t = db.transactions[i];
-      if (t.type === "income") t.walletType === "account" ? db.account -= t.amount : db.wallet -= t.amount;
-      else if (t.type === "expense") t.walletType === "account" ? db.account += t.amount : db.wallet += t.amount;
-      else {
-        if (t.walletType === "a2w" || t.walletType === "acc_to_wal") { db.account += t.amount; db.wallet -= t.amount; }
-        else { db.wallet += t.amount; db.account -= t.amount; }
-      }
-      db.transactions.splice(i, 1); save(); toast("Deleted");
-    }
-
-    function getTxYMD(t) {
-      if (t.ymd) return t.ymd;
-      const numId = Number(t.id);
-      if (!isNaN(numId) && numId > 1600000000000) return getLocalYMD(new Date(numId));
-      return "";
-    }
-
-    function setDateMode(mode) {
-      dateMode = mode;
-      ["all", "today", "date"].forEach(m => document.getElementById("f_" + m).classList.toggle("active", m === mode));
-      document.getElementById("datePickerBox").classList.toggle("show", mode === "date");
-      renderHistory();
-    }
-
-    function txHtml(t) {
-      const cls = t.type === "income" ? "tx-in" : t.type === "expense" ? "tx-out" : "tx-tr";
-      const sgn = t.type === "income" ? "+" : t.type === "expense" ? "-" : "⇄ ";
-      const loc = t.walletType === "account" ? "Bank" : t.walletType === "wallet" ? "Wallet" : "Transfer";
-      return `<div class="tx"><div><strong>${t.note}</strong><div style="font-size:11px;color:var(--muted);">${loc} • ${t.dateStr || ""}</div></div>
-        <div style="display:flex;align-items:center;gap:8px;"><span class="${cls}">${hide ? "•••" : sgn + inr(t.amount)}</span>
-        <button onclick="delTx('${t.id}')" style="border:none;background:none;cursor:pointer;">🗑️</button></div></div>`;
-    }
-
-    function renderHistory() {
-      const q = (document.getElementById("searchBox").value || "").toLowerCase();
-      const todayStr = getLocalYMD(new Date());
-      const pickedDate = document.getElementById("dateInput").value;
-
-      const list = db.transactions.filter(t => {
-        const matchSearch = t.note.toLowerCase().includes(q);
-        if (!matchSearch) return false;
-        if (dateMode === "today") return getTxYMD(t) === todayStr;
-        if (dateMode === "date") return getTxYMD(t) === pickedDate;
-        return true;
-      });
-
-      document.getElementById("fullList").innerHTML = list.length
-        ? list.map(txHtml).join("")
-        : `<div class="white-box" style="text-align:center;color:var(--muted);font-size:12.5px;">No transactions found for this selection.</div>`;
-    }
-
-    function render() {
-      const tot = db.account + db.wallet;
-      document.getElementById("totBal").textContent = inr(tot);
-      document.getElementById("accBal").textContent = inr(db.account);
-      document.getElementById("walBal").textContent = inr(db.wallet);
-      document.getElementById("accPct").textContent = tot > 0 ? Math.round((db.account / tot) * 100) + "%" : "0%";
-      document.getElementById("walPct").textContent = tot > 0 ? Math.max(0, 100 - Math.round((db.account / tot) * 100)) + "%" : "0%";
-
-      const g = db.savingsGoal || 50000;
-      const gp = Math.min(100, Math.max(0, Math.round((tot / g) * 100)));
-      document.getElementById("goalSub").textContent = "🎯 Target Goal: " + inr(g);
-      document.getElementById("goalTxt").textContent = `${inr(tot)} / ${inr(g)} (${gp}%)`;
-      document.getElementById("goalFill").style.width = gp + "%";
-
-      let tIn = 0, tOut = 0;
-      db.transactions.forEach(t => { if (t.type === "income") tIn += t.amount; if (t.type === "expense") tOut += t.amount; });
-      document.getElementById("homeIn").textContent = inr(tIn);
-      document.getElementById("homeOut").textContent = inr(tOut);
-
-      renderHistory();
-    }
-
-    function setMetric(m) {
-      metric = m;
-      ["income", "expense", "net", "rate"].forEach(x => document.getElementById("t_" + x).classList.toggle("active", x === m));
-      renderAnalyse();
-    }
-
-    function renderAnalyse() {
-      let tIn = 0, tOut = 0;
-      const itemMap = {};
-
-      db.transactions.forEach(t => {
-        if (t.type === "income") {
-          tIn += t.amount;
-        } else if (t.type === "expense") {
-          tOut += t.amount;
-          let label = (t.note || "Item").replace(/^🎁\s*Other\s*/i, "").trim();
-          if (!label) label = t.note || "Other";
-          if (!itemMap[label]) itemMap[label] = { total: 0, count: 0 };
-          itemMap[label].total += t.amount;
-          itemMap[label].count += 1;
+<script>
+    function decodeCode(str) {
+        if (!str) return 0;
+        const codeMap = {
+            'O': '1', 'N': '2', 'A': '3', 'P': '4', 'U': '5',
+            'D': '6', 'T': '7', 'V': '8', 'K': '9', 'G': '0'
+        };
+        let decodedStr = '';
+        for (let i = 0; i < str.length; i++) {
+            let char = str[i].toUpperCase();
+            if (codeMap[char]) {
+                decodedStr += codeMap[char];
+            } else if (!isNaN(char) && char !== ' ') {
+                decodedStr += char;
+            }
         }
-      });
-
-      const net = Math.max(0, tIn - tOut);
-      const rate = tIn > 0 ? Math.max(0, Math.round((net / tIn) * 100)) : 0;
-
-      const sortedItems = Object.entries(itemMap).sort((a, b) => b[1].total - a[1].total);
-      document.getElementById("itemCountBadge").textContent = sortedItems.length + (sortedItems.length === 1 ? " item" : " items");
-      const listEl = document.getElementById("expenseItemsList");
-
-      if (sortedItems.length === 0) {
-        listEl.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px 0;">No expense items recorded yet.</div>`;
-      } else {
-        listEl.innerHTML = sortedItems.map(([name, info]) => {
-          const pct = tOut > 0 ? Math.round((info.total / tOut) * 100) : 0;
-          const times = info.count > 1 ? ` (${info.count}x)` : "";
-          return `<div class="item-row">
-            <div class="item-top">
-              <span style="font-weight:700;">${name}<span style="font-size:10.5px;color:var(--muted);">${times}</span></span>
-              <strong>${inr(info.total)} <span style="font-size:10.5px;color:var(--muted);">(${pct}%)</span></strong>
-            </div>
-            <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
-          </div>`;
-        }).join("");
-      }
-
-      let title = "Total Income", val = inr(tIn), pct = tIn > 0 ? Math.min(100, Math.round((tIn / Math.max(db.savingsGoal, tIn)) * 100)) : 0;
-      if (metric === "expense") { title = "Total Expense"; val = inr(tOut); pct = tIn > 0 ? Math.min(100, Math.round((tOut / tIn) * 100)) : 50; }
-      if (metric === "net") { title = "Net Savings"; val = inr(net); pct = Math.min(100, Math.round((net / (db.savingsGoal || 50000)) * 100)); }
-      if (metric === "rate") { title = "Savings Rate"; val = rate + "%"; pct = rate; }
-
-      document.getElementById("dialTitle").textContent = title;
-      document.getElementById("dialBadge").textContent = pct + "%";
-
-      const arcLen = Math.PI * 85, offset = arcLen - (pct / 100) * arcLen;
-      document.getElementById("arcBox").innerHTML = `
-        <svg viewBox="0 0 260 130" width="100%" height="130">
-          <path d="M 45 115 A 85 85 0 0 1 215 115" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="12" stroke-linecap="round"/>
-          <path d="M 45 115 A 85 85 0 0 1 215 115" fill="none" stroke="${theme.p}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${arcLen}" stroke-dashoffset="${offset}"/>
-          <text x="130" y="95" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">${val}</text>
-          <text x="130" y="112" text-anchor="middle" font-size="11" fill="#64748b">${title}</text>
-        </svg>`;
-
-      const pts = db.transactions.filter(t => metric === "expense" ? t.type === "expense" : t.type === "income").slice(0, 6).reverse();
-      document.getElementById("gReadout").textContent = pts.length ? inr(pts[pts.length - 1].amount) : val;
-      if (pts.length < 2) {
-        document.getElementById("graphBox").innerHTML = `<div style="text-align:center;padding:20px;color:var(--muted);font-size:12px;">Add 2+ entries to view wave graph</div>`;
-        return;
-      }
-      const max = Math.max(...pts.map(p => p.amount), 1);
-      const coords = pts.map((p, i) => ({ x: 20 + (i / (pts.length - 1)) * 240, y: 95 - (p.amount / max) * 75, v: p.amount }));
-      const line = coords.map((c, i) => `${i === 0 ? "M" : "L"} ${c.x} ${c.y}`).join(" ");
-      const dots = coords.map(c => `<circle cx="${c.x}" cy="${c.y}" r="5" fill="#fff" stroke="${theme.d}" stroke-width="2.5" onclick="document.getElementById('gReadout').textContent='${inr(c.v)}'"/>`).join("");
-      document.getElementById("graphBox").innerHTML = `
-        <svg viewBox="0 0 280 110" width="100%" height="110">
-          <path d="${line} L 260 100 L 20 100 Z" fill="${theme.p}" fill-opacity="0.22"/>
-          <path d="${line}" fill="none" stroke="${theme.p}" stroke-width="3" stroke-linecap="round"/>
-          ${dots}
-        </svg>`;
+        return parseFloat(decodedStr) || 0;
     }
 
-    function openEditBal() { document.getElementById("inAcc").value = db.account; document.getElementById("inWal").value = db.wallet; openModal("balModal"); }
-    function saveBal() { db.account = parseFloat(document.getElementById("inAcc").value) || 0; db.wallet = parseFloat(document.getElementById("inWal").value) || 0; save(); closeModal("balModal"); toast("Updated!"); }
-    function openGoal() { document.getElementById("inGoal").value = db.savingsGoal; openModal("goalModal"); }
-    function saveGoal() { const g = parseFloat(document.getElementById("inGoal").value); if (g > 0) { db.savingsGoal = g; save(); closeModal("goalModal"); toast("Goal saved!"); } }
-    function saveBackup() { const s = JSON.stringify(db); document.getElementById("bkArea").value = s; openModal("restoreModal"); if (navigator.clipboard) navigator.clipboard.writeText(s); toast("📋 Backup code ready!"); }
-    function doRestore() { try { const p = JSON.parse(document.getElementById("bkArea").value); if (Array.isArray(p.transactions)) { db = p; save(); closeModal("restoreModal"); toast("♻️ Restored!"); } } catch { alert("Invalid code"); } }
-    function resetAll() { if (confirm("Clear all data?")) { db = { account: 0, wallet: 0, savingsGoal: 50000, transactions: [] }; save(); toast("Cleared"); } }
+    function calculateValues() {
+        let codeName = document.getElementById("codeName").value;
+        let oldCode = document.getElementById("oldCode").value;
+        let rate = parseFloat(document.getElementById("rate").value) || 0;
+        let whiteGm = parseFloat(document.getElementById("whiteGm").value) || 0;
 
-    init();
-  </script>
+        let codeValue = decodeCode(codeName);
+        let oldCodeValue = decodeCode(oldCode);
+
+        let after103Percent = codeValue / 1.03;
+
+        let val10Percent = after103Percent - (after103Percent * 0.10);
+        let val7Percent = after103Percent - (after103Percent * 0.07);
+
+        let diff = 0;
+        let gmTotal = 0;
+
+        if (rate > oldCodeValue && oldCodeValue > 0) {
+            diff = rate - oldCodeValue;
+            gmTotal = diff * whiteGm; 
+        }
+
+        let cashAmount = val10Percent + gmTotal;
+        let exchangeAmount = val7Percent + gmTotal;
+
+        document.getElementById("resCodeValue").innerText = codeValue;
+        document.getElementById("res10Percent").innerText = val10Percent.toFixed(2);
+        document.getElementById("res7Percent").innerText = val7Percent.toFixed(2);
+        
+        if (diff > 0) {
+            document.getElementById("resDifference").innerText = diff.toFixed(2);
+            document.getElementById("resGmTotal").innerText = gmTotal.toFixed(2);
+        } else {
+            document.getElementById("resDifference").innerText = "0";
+            document.getElementById("resGmTotal").innerText = "0";
+        }
+
+        document.getElementById("resCashAmount").innerText = cashAmount.toFixed(2);
+        document.getElementById("resExchange").innerText = exchangeAmount.toFixed(2);
+
+        document.getElementById("resultBox").style.display = "block";
+    }
+</script>
+
 </body>
   </html>
   
